@@ -1,8 +1,10 @@
 import json
 import os
 import subprocess
+import time
 import urllib.parse
 import requests
+from gtts import gTTS
 
 def download_image(prompt, output_path):
     encoded = urllib.parse.quote(f"{prompt}, vertical 9:16, cinematic lighting, 8k, ultra realistic")
@@ -15,8 +17,31 @@ def download_image(prompt, output_path):
                     f.write(r.content)
                 return True
         except Exception as e:
-            print(f"Image download retry {attempt+1}: {e}")
+            print(f"Image retry {attempt+1}: {e}")
+            time.sleep(2)
     raise Exception(f"Failed to download image for prompt: {prompt}")
+
+def generate_audio(text, voice, output_path):
+    # پہلے 2 بار edge-tts سے کوشش کریں
+    for attempt in range(2):
+        try:
+            subprocess.run([
+                "edge-tts",
+                "--voice", voice,
+                "--text", text,
+                "--write-media", output_path
+            ], check=True)
+            if os.path.exists(output_path) and os.path.getsize(output_path) > 1000:
+                return
+        except Exception as e:
+            print(f"edge-tts attempt {attempt+1} failed: {e}")
+            time.sleep(3)
+
+    # اگر edge-tts بلاک کرے تو خودکار Google TTS بیک اپ استعمال کریں
+    print("Switching to gTTS backup...")
+    lang = "ur" if voice.lower().startswith("ur") else "en"
+    tts = gTTS(text=text, lang=lang)
+    tts.save(output_path)
 
 def main():
     with open("scenes.json", "r", encoding="utf-8") as f:
@@ -33,16 +58,8 @@ def main():
 
         print(f"Processing Scene {i+1}...")
         download_image(scene["imagePrompt"], img_path)
+        generate_audio(scene["narration"], voice, audio_path)
 
-        # مفت AI وائس اوور (edge-tts)
-        subprocess.run([
-            "edge-tts",
-            "--voice", voice,
-            "--text", scene["narration"],
-            "--write-media", audio_path
-        ], check=True)
-
-        # تصویر اور آواز کو ملا کر 9:16 کلپ بنانا (FFmpeg)
         subprocess.run([
             "ffmpeg", "-y",
             "-loop", "1", "-i", img_path,
@@ -56,7 +73,6 @@ def main():
 
         clip_files.append(clip_path)
 
-    # تمام کلپس کو جوڑ کر فائنل output.mp4 بنانا
     with open("list.txt", "w", encoding="utf-8") as f:
         for clip in clip_files:
             f.write(f"file '{clip}'\n")
