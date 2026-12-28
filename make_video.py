@@ -12,7 +12,7 @@ from gtts import gTTS
 # ==========================================
 # اپنے چینل کی برینڈنگ اور وائس سیٹنگز
 # ==========================================
-CHANNEL_NAME = "@eols"          # یہاں اپنے چینل کا نام یا ہینڈل لکھیں
+CHANNEL_NAME = "@MyUrduShorts"          # یہاں اپنے چینل کا نام یا ہینڈل لکھیں
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
 GEMINI_VOICE = "Puck"                   # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
 VOICE_SPEED = "+18%"                    # بیک اپ edge-tts کے لیے رفتار
@@ -180,4 +180,163 @@ def format_srt_time(seconds):
 def create_srt(text, duration, srt_path):
     words = text.split()
     chunk_size = 4
-    chunks = [" ".join(words
+    chunks = [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)]
+    if not chunks:
+        chunks = [text]
+
+    chunk_dur = duration / len(chunks)
+    with open(srt_path, "w", encoding="utf-8") as f:
+        for idx, chunk in enumerate(chunks):
+            start = format_srt_time(idx * chunk_dur)
+            end = format_srt_time((idx + 1) * chunk_dur)
+            f.write(f"{idx + 1}\n{start} --> {end}\n{chunk}\n\n")
+
+def create_whoosh_sfx(output_path="whoosh.mp3"):
+    if os.path.exists(output_path):
+        return output_path
+    subprocess.run([
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", "anoisesrc=d=0.45:c=pink:a=0.25",
+        "-af", "lowpass=f=1100,afade=t=in:st=0:d=0.22,afade=t=out:st=0.22:d=0.23",
+        output_path
+    ], check=True)
+    return output_path
+
+def main():
+    with open("scenes.json", "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    voice = data.get("voice", "ur-PK-AsadNeural")
+    scenes = data.get("scenes", [])
+    clip_files = []
+    clip_durations = []
+    last_good_img = None
+    whoosh_file = create_whoosh_sfx()
+
+    for i, scene in enumerate(scenes):
+        img_path = f"scene_{i}.jpg"
+        audio_path = f"scene_{i}.mp3"
+        mixed_audio = f"mixed_{i}.mp3"
+        srt_path = f"scene_{i}.srt"
+        clip_path = f"scene_{i}.mp4"
+
+        print(f"Processing Scene {i+1}...")
+        download_image(scene["imagePrompt"], img_path, fallback_path=last_good_img)
+        last_good_img = img_path
+        generate_audio(scene["narration"], voice, audio_path)
+
+        duration = get_audio_duration(audio_path) + 0.35
+        total_frames = int(math.ceil(duration * 30))
+        create_srt(scene["narration"], duration - 0.35, srt_path)
+
+        if i > 0:
+            subprocess.run([
+                "ffmpeg", "-y", "-i", audio_path, "-i", whoosh_file,
+                "-filter_complex", "[0:a]apad=pad_dur=0.35[a0];[a0][1:a]amix=inputs=2:duration=first:dropout_transition=0[out]",
+                "-map", "[out]", "-ar", "44100", "-ac", "2", mixed_audio
+            ], check=True)
+        else:
+            subprocess.run([
+                "ffmpeg", "-y", "-i", audio_path,
+                "-af", "apad=pad_dur=0.35", "-ar", "44100", "-ac", "2", mixed_audio
+            ], check=True)
+
+        if i % 3 == 0:
+            zoom_expr = "min(zoom+0.0018,1.25)"
+            x_expr = "iw/2-(iw/zoom/2)"
+        elif i % 3 == 1:
+            zoom_expr = "if(lte(zoom,1.0),1.25,max(1.0,zoom-0.0018))"
+            x_expr = "iw/2-(iw/zoom/2)"
+        else:
+            zoom_expr = "1.18"
+            x_expr = "min(max(0,(iw-iw/zoom)*on/duration),iw-iw/zoom)"
+
+        subtitle_style = (
+            "FontName=Noto Sans Arabic,FontSize=20,Bold=1,PrimaryColour=&H0000FFFF,"
+            "OutlineColour=&H00000000,BackColour=&H80000000,BorderStyle=1,Outline=2.5,Shadow=1,"
+            "Alignment=2,MarginV=60"
+        )
+
+        vf_filter = (
+            f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+            f"eq=contrast=1.08:saturation=1.18,"
+            f"zoompan=z='{zoom_expr}':x='{x_expr}':y='ih/2-(ih/zoom/2)':d={total_frames}:s=1080x1920:fps=30,"
+            f"vignette=PI/4,"
+            f"drawtext=text='{CHANNEL_NAME}':fontsize=38:fontcolor=white@0.75:x=(w-text_w)/2:y=110:shadowcolor=black@0.8:shadowx=2:shadowy=2,"
+            f"subtitles={srt_path}:force_style='{subtitle_style}'"
+        )
+
+        subprocess.run([
+            "ffmpeg", "-y",
+            "-loop", "1", "-i", img_path,
+            "-i", mixed_audio,
+            "-vf", vf_filter,
+            "-c:v", "libx264", "-preset", "fast",
+            "-c:a", "aac", "-b:a", "192k",
+            "-pix_fmt", "yuv420p",
+            "-t", str(duration),
+            clip_path
+        ], check=True)
+
+        clip_files.append(clip_path)
+        clip_durations.append(duration)
+
+    trans_dur = 0.35
+    transitions = ["slideleft", "fade", "wipeup", "smoothright"]
+    inputs = []
+    for clip in clip_files:
+        inputs.extend(["-i", clip])
+
+    filter_parts = []
+    v_curr = "[0:v]"
+    a_curr = "[0:a]"
+    offset = clip_durations[0] - trans_dur
+
+    for idx in range(1, len(clip_files)):
+        t_name = transitions[(idx - 1) % len(transitions)]
+        v_next = f"[v{idx}]"
+        a_next = f"[a{idx}]"
+        filter_parts.append(f"{v_curr}[{idx}:v]xfade=transition={t_name}:duration={trans_dur}:offset={offset:.2f}{v_next}")
+        filter_parts.append(f"{a_curr}[{idx}:a]acrossfade=d={trans_dur}{a_next}")
+        v_curr = v_next
+        a_curr = a_next
+        offset += clip_durations[idx] - trans_dur
+
+    raw_output = "raw_output.mp4"
+    if len(clip_files) > 1:
+        subprocess.run([
+            "ffmpeg", "-y", *inputs,
+            "-filter_complex", ";".join(filter_parts),
+            "-map", v_curr, "-map", a_curr,
+            "-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "192k",
+            raw_output
+        ], check=True)
+    else:
+        shutil.copy(clip_files[0], raw_output)
+
+    if os.path.exists("bgm.mp3"):
+        print("Adding background music (bgm.mp3)...")
+        subprocess.run([
+            "ffmpeg", "-y", "-i", raw_output, "-stream_loop", "-1", "-i", "bgm.mp3",
+            "-filter_complex", "[1:a]volume=0.12[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+            "-map", "0:v", "-map", "[aout]",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+            "output.mp4"
+        ], check=True)
+    else:
+        shutil.copy(raw_output, "output.mp4")
+
+    if os.path.exists("logo.png"):
+        print("Adding channel logo (logo.png)...")
+        shutil.move("output.mp4", "temp_no_logo.mp4")
+        subprocess.run([
+            "ffmpeg", "-y", "-i", "temp_no_logo.mp4", "-i", "logo.png",
+            "-filter_complex", "[1:v]scale=140:-1[lg];[0:v][lg]overlay=W-w-40:40",
+            "-c:a", "copy", "output.mp4"
+        ], check=True)
+
+    print("Final Gemini Pro output.mp4 created successfully!")
+
+if __name__ == "__main__":
+    main()
