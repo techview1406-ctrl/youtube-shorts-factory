@@ -29,6 +29,8 @@ jobs:
           pip install edge-tts gTTS requests
 
       - name: Render Short Video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python make_video.py
 
       - name: Save output.mp4 to repo
