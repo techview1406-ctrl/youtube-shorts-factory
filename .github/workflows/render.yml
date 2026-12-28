@@ -1,0 +1,36 @@
+name: Render YouTube Short
+
+on:
+  push:
+    paths:
+      - 'scenes.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install edge-tts requests
+
+      - name: Render Short Video
+        run: python make_video.py
+
+      - name: Save output.mp4 to repo
+        run: |
+          git config user.name "AI Video Agent"
+          git config user.email "agent@github.com"
+          git add output.mp4
+          git commit -m "Rendered new short video" || exit 0
+          git push
