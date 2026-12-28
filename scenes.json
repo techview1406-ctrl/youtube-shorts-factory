@@ -2,20 +2,32 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ جانتے ہیں کہ پہلا کمپیوٹر آج سے دو ہزار سال پہلے یونان میں بنا تھا؟ سمندر کی گہرائیوں سے ملنے والی اس ایجاد نے سائنسدانوں کو ہلا کر رکھ دیا۔",
-      "imagePrompt": "Cinematic close-up of an ancient, heavily corroded bronze gear mechanism resting on the dark ocean floor, lit by a diver underwater flashlight, volumetric rays, 8k resolution"
+      "narration": "1908 میں سائیبیریا کے جنگل میں ایٹم بم سے ہزار گنا بڑا دھماکہ ہوا۔",
+      "imagePrompt": "A colossal blinding white and fiery orange shockwave blast detonating above a vast snow-covered Siberian pine forest, hyper-realistic, dramatic atmosphere, cinematic, 8k, no text"
     },
     {
-      "narration": "انیس سو ایک میں یونانی غوطہ خوروں کو ایک قدیم جہاز کے ملبے سے اینٹیکی تھیرا میکانزم ملا، جو پیتل کے پیچیدہ گیئرز اور پہیوں سے بنا ایک پر اسرار آلہ تھا۔",
-      "imagePrompt": "Dramatic underwater discovery scene of vintage deep-sea divers recovering an encrusted mechanical artifact from an ancient sunken Roman galley, cinematic moody lighting"
+      "narration": "لمحوں میں اسی ملین درخت زمین بوس ہو گئے اور آسمان میلوں دور تک دہک اٹھا۔",
+      "imagePrompt": "Aerial wide shot showing millions of pine trees flattened radially outward into absolute destruction under a glowing smoke-filled orange sky, hyper-detailed, photorealistic, cinematic"
     },
     {
-      "narration": "جدید ایکسرے سکینز نے انکشاف کیا کہ یہ حیرت انگیز مشین چاند گرہن، سورج گرہن اور سیاروں کی حرکت کی بالکل درست پیش گوئی کرنے والا دنیا کا پہلا اینالاگ کمپیوٹر تھا۔",
-      "imagePrompt": "High-tech holographic 3D cutaway visualization of intricate interlocking bronze gear wheels rotating with precision, glowing celestial orbits in background, photorealistic rendering"
+      "narration": "مگر سب سے حیران کن بات یہ تھی کہ وہاں کوئی گڑھا یا کرینٹر نہیں ملا۔",
+      "imagePrompt": "Early 20th century vintage expedition team standing on vast devastated flat marshland with no impact crater, searching with measuring instruments, mysterious mist, cinematic photorealism"
     },
     {
-      "narration": "اتنی شاندار اور جدید ترین ٹیکنالوجی اس دور میں کیسے ممکن ہوئی؟ یہ راز آج تک ایک پراسرار معمہ ہے۔ سائنس کے مزید حیرت انگیز حقائق کے لیے سبسکرائب کیجیے۔",
-      "imagePrompt": "An ancient Greek philosopher on an open stone observatory at night holding an ornate mechanical astrolabe under a brilliant star-filled cosmos, cinematic epic atmosphere"
+      "narration": "سائنسدانوں کے مطابق یہ شاید ایک برفانی شہابِ ثاقب تھا جو فضا میں ہی پھٹ گیا۔",
+      "imagePrompt": "A giant frozen icy meteoroid entering Earth's atmosphere, glowing blue and white heat, exploding into blinding plasma fragments high above clouds, cinematic space art, 8k"
+    },
+    {
+      "narration": "اس دھماکے کی روشنی اور لرزش ہزاروں میل دور لندن تک محسوس کی گئی تھی۔",
+      "imagePrompt": "Victorian London cobblestone street illuminated by an eerie glowing midnight sky, silhouettes of amazed people looking up into the bright twilight atmosphere, cinematic vintage tone"
+    },
+    {
+      "narration": "لیکن آج بھی ٹھوس ثبوت نہ ملنے پر یہ تاریخ کا پراسرار ترین راز ہے۔",
+      "imagePrompt": "Moody dark taiga forest at twilight with mystical glowing particles hovering near twisted dead wood, eerie unsolved mystery vibe, photorealistic, 8k"
+    },
+    {
+      "narration": "مزید حیرت انگیز تاریخی و سائنسی راز جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
+      "imagePrompt": "A luminous cosmic library filled with floating ancient scrolls, glowing galaxies, and scientific instruments, mesmerizing cinematic lighting, ultra-detailed, 8k"
     }
   ]
 }
