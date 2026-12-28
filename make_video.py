@@ -15,7 +15,7 @@ from gtts import gTTS
 CHANNEL_NAME = "@eols"          # یہاں اپنے چینل کا نام یا ہینڈل لکھیں
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
 GEMINI_VOICE = "Puck"                   # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
-VOICE_SPEED = "+18%"                    # بیک اپ edge-tts کے لیے رفتار
+VOICE_SPEED = "+5%"                    # بیک اپ edge-tts کے لیے رفتار
 
 def download_image(prompt, output_path, fallback_path=None):
     api_key = os.environ.get("GEMINI_API_KEY")
