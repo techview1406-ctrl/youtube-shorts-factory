@@ -4,352 +4,307 @@ import math
 import os
 import shutil
 import subprocess
+import tempfile
 import time
-import urllib.parse
 import requests
-from gtts import gTTS
 
 # ==========================================
-# اپنے چینل کی برینڈنگ اور وائس سیٹنگز
+# چینل برینڈنگ اور 100% Gemini سیٹنگز
 # ==========================================
-CHANNEL_NAME = "@eols"          # یہاں اپنے چینل کا نام یا ہینڈل لکھیں
+CHANNEL_NAME = "@eols"
+GEMINI_IMAGEN_MODEL = "imagen-3.0-generate-002"
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
-GEMINI_VOICE = "Puck"                   # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
-VOICE_SPEED = "+5%"                    # بیک اپ edge-tts کے لیے رفتار
+GEMINI_VOICE = "Puck"  # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
+AUDIO_SPEED = "1.08"   # 1.0 نارمل، 1.08 شارٹس کے لیے بہترین تیز رفتار
+FPS = 30
 
-def download_image(prompt, output_path, fallback_path=None):
-    api_key = os.environ.get("GEMINI_API_KEY")
-    clean_prompt = f"{prompt}, vertical 9:16 portrait, cinematic lighting, 8k, ultra realistic, dramatic atmosphere, no text"
 
-    # 1. پہلے Gemini API Key (Imagen 3) سے ہائی کوالٹی تصویر بنوائیں
-    if api_key:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
-        payload = {
-            "instances": [{"prompt": clean_prompt}],
-            "parameters": {
-                "sampleCount": 1,
-                "aspectRatio": "9:16"
-            }
-        }
+def get_api_key():
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is missing in GitHub Secrets!")
+    return key
+
+
+def run_cmd(cmd):
+    subprocess.run(cmd, check=True)
+
+
+def find_asset(prefix, exts):
+    for fname in os.listdir("."):
+        low = fname.lower()
+        if low.startswith(prefix) and any(low.endswith(ext) for ext in exts):
+            return fname
+    return None
+
+
+def generate_image_gemini(prompt, output_path):
+    api_key = get_api_key()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_IMAGEN_MODEL}:predict?key={api_key}"
+    clean_prompt = (
+        f"{prompt}. Vertical 9:16 portrait composition, photorealistic, "
+        f"cinematic lighting, 8k ultra detailed, dramatic atmosphere, strictly no text or letters."
+    )
+    payload = {
+        "instances": [{"prompt": clean_prompt}],
+        "parameters": {"sampleCount": 1, "aspectRatio": "9:16"},
+    }
+
+    for attempt in range(1, 4):
         try:
-            r = requests.post(url, json=payload, timeout=60)
+            r = requests.post(url, json=payload, timeout=90)
             if r.status_code == 200:
-                img_b64 = r.json()["predictions"][0]["bytesBase64Encoded"]
-                with open(output_path, "wb") as f:
-                    f.write(base64.b64decode(img_b64))
-                print("High-quality Gemini Imagen image generated!")
-                time.sleep(2)
-                return True
-            else:
-                print(f"Gemini Imagen Error ({r.status_code}): {r.text}")
+                preds = r.json().get("predictions", [])
+                if preds and "bytesBase64Encoded" in preds[0]:
+                    with open(output_path, "wb") as f:
+                        f.write(base64.b64decode(preds[0]["bytesBase64Encoded"]))
+                    print(f"Gemini Imagen generated (attempt {attempt}).")
+                    time.sleep(3)  # ریٹ لمٹ سے بچنے کے لیے وقفہ
+                    return
+            print(f"Gemini Imagen attempt {attempt} failed ({r.status_code}): {r.text[:200]}")
         except Exception as e:
-            print(f"Gemini Imagen failed: {e}")
+            print(f"Gemini Imagen attempt {attempt} error: {e}")
+        time.sleep(5 * attempt)
 
-    # 2. بیک اپ 1: Pollinations AI
-    print("Switching to Pollinations image backup...")
-    short_prompt = prompt[:150]
-    encoded = urllib.parse.quote(f"{short_prompt}, vertical 9:16, cinematic lighting, 8k, ultra detailed")
-    pol_url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&nologo=true"
-    headers = {"User-Agent": "Mozilla/5.0"}
+    raise RuntimeError(f"Gemini Imagen failed after 3 attempts for prompt: {prompt}")
 
-    for attempt in range(3):
-        try:
-            r = requests.get(pol_url, headers=headers, timeout=60)
-            if r.status_code == 200 and len(r.content) > 5000:
-                with open(output_path, "wb") as f:
-                    f.write(r.content)
-                time.sleep(2)
-                return True
-        except Exception as e:
-            print(f"Pollinations retry {attempt+1}: {e}")
-            time.sleep(3)
 
-    # 3. بیک اپ 2: Picsum
-    try:
-        r = requests.get("https://picsum.photos/1080/1920", headers=headers, timeout=30)
-        if r.status_code == 200 and len(r.content) > 5000:
-            with open(output_path, "wb") as f:
-                f.write(r.content)
-            return True
-    except Exception:
-        pass
+def generate_audio_gemini(text, output_path, work_dir):
+    api_key = get_api_key()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_TTS_MODEL}:generateContent?key={api_key}"
 
-    # 4. بیک اپ 3: پچھلے سین کی تصویر
-    if fallback_path and os.path.exists(fallback_path):
-        shutil.copy(fallback_path, output_path)
-        return True
+    # سخت ہدایت تاکہ ہر سین میں لہجہ ایک جیسا رہے اور ٹیکسٹ بالکل نہ بدلے
+    tts_instruction = (
+        "You are a professional Pakistani Urdu documentary narrator. "
+        "Maintain the exact same deep, calm, engaging tone and accent throughout. "
+        "Read ONLY the exact text below verbatim without adding, skipping, or changing a single word:\n\n"
+        f"{text}"
+    )
 
-    raise Exception(f"Failed to generate image for: {prompt}")
-
-def generate_audio(text, voice, output_path):
-    api_key = os.environ.get("GEMINI_API_KEY")
-
-    # 1. پہلے Gemini TTS سے نیچرل اور تیز آواز بنوائیں (زبان خود پہچانے گا)
-    if api_key:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_TTS_MODEL}:generateContent?key={api_key}"
-        payload = {
-            "contents": [{
-                "parts": [{
-                    "text": f"Speak in a natural, energetic, fast-paced YouTube Shorts storyteller tone: {text}"
-                }]
-            }],
-            "generationConfig": {
-                "responseModalities": ["AUDIO"],
-                "speechConfig": {
-                    "voiceConfig": {
-                        "prebuiltVoiceConfig": {
-                            "voiceName": GEMINI_VOICE
-                        }
-                    }
+    payload = {
+        "contents": [{"parts": [{"text": tts_instruction}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}
                 }
-            }
-        }
+            },
+        },
+    }
+
+    for attempt in range(1, 4):
         try:
-            r = requests.post(url, json=payload, timeout=60)
+            r = requests.post(url, json=payload, timeout=90)
             if r.status_code == 200:
                 part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
                 audio_bytes = base64.b64decode(part["data"])
-                mime_type = part.get("mimeType", "audio/L16")
+                mime = part.get("mimeType", "audio/L16").lower()
 
-                if "L16" in mime_type or "pcm" in mime_type.lower():
-                    raw_pcm = "raw_" + output_path + ".pcm"
-                    with open(raw_pcm, "wb") as f:
-                        f.write(audio_bytes)
-                    subprocess.run([
+                raw_file = os.path.join(work_dir, f"raw_{os.path.basename(output_path)}")
+                with open(raw_file, "wb") as f:
+                    f.write(audio_bytes)
+
+                if "l16" in mime or "pcm" in mime:
+                    run_cmd([
                         "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-                        "-i", raw_pcm, "-af", "atempo=1.12", output_path
-                    ], check=True)
+                        "-i", raw_file, "-af", f"atempo={AUDIO_SPEED},loudnorm", output_path
+                    ])
                 else:
-                    raw_file = "raw_" + output_path
-                    with open(raw_file, "wb") as f:
-                        f.write(audio_bytes)
-                    subprocess.run([
-                        "ffmpeg", "-y", "-i", raw_file, "-af", "atempo=1.12", output_path
-                    ], check=True)
+                    run_cmd([
+                        "ffmpeg", "-y", "-i", raw_file, "-af", f"atempo={AUDIO_SPEED},loudnorm", output_path
+                    ])
 
-                print("Natural Gemini TTS audio generated!")
+                print(f"Gemini TTS generated (attempt {attempt}).")
+                time.sleep(3)  # ریٹ لمٹ سے بچنے کے لیے وقفہ
                 return
-            else:
-                print(f"Gemini TTS Error ({r.status_code}): {r.text}")
+            print(f"Gemini TTS attempt {attempt} failed ({r.status_code}): {r.text[:200]}")
         except Exception as e:
-            print(f"Gemini TTS failed: {e}")
+            print(f"Gemini TTS attempt {attempt} error: {e}")
+        time.sleep(5 * attempt)
 
-    # 2. بیک اپ 1: edge-tts (پاکستانی اردو)
-    urdu_voice = "ur-PK-AsadNeural"
-    for attempt in range(2):
-        try:
-            subprocess.run([
-                "edge-tts",
-                f"--voice={urdu_voice}",
-                f"--rate={VOICE_SPEED}",
-                "--text", text,
-                "--write-media", output_path
-            ], check=True)
-            if os.path.exists(output_path) and os.path.getsize(output_path) > 1000:
-                print("Backup edge-tts Urdu audio generated!")
-                return
-        except Exception as e:
-            print(f"edge-tts attempt {attempt+1} failed: {e}")
-            time.sleep(2)
+    raise RuntimeError(f"Gemini TTS failed after 3 attempts for text: {text}")
 
-    # 3. بیک اپ 2: gTTS
-    print("Switching to fast Urdu gTTS backup...")
-    raw_path = "raw_" + output_path
-    tts = gTTS(text=text, lang="ur")
-    tts.save(raw_path)
-    subprocess.run([
-        "ffmpeg", "-y", "-i", raw_path, "-filter:a", "atempo=1.18", output_path
-    ], check=True)
 
-def get_audio_duration(audio_path):
-    result = subprocess.run([
-        "ffprobe", "-v", "error",
-        "-show_entries", "format=duration",
-        "-of", "default=noprint_wrappers=1:nokey=1",
-        audio_path
+def get_duration(media_path):
+    res = subprocess.run([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", media_path
     ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
-    return float(result.stdout.strip())
+    return float(res.stdout.strip())
 
-def format_srt_time(seconds):
-    hrs = int(seconds // 3600)
-    mins = int((seconds % 3600) // 60)
-    secs = int(seconds % 60)
-    millis = int((seconds - int(seconds)) * 1000)
-    return f"{hrs:02}:{mins:02}:{secs:02},{millis:03}"
 
 def create_srt(text, duration, srt_path):
     words = text.split()
-    chunk_size = 4
-    chunks = [" ".join(words[i:i + chunk_size]) for i in range(0, len(words), chunk_size)]
-    if not chunks:
-        chunks = [text]
-
+    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)] or [text]
     chunk_dur = duration / len(chunks)
+
+    def fmt(sec):
+        return f"{int(sec // 3600):02}:{int((sec % 3600) // 60):02}:{int(sec % 60):02},{int((sec % 1) * 1000):03}"
+
     with open(srt_path, "w", encoding="utf-8") as f:
         for idx, chunk in enumerate(chunks):
-            start = format_srt_time(idx * chunk_dur)
-            end = format_srt_time((idx + 1) * chunk_dur)
-            f.write(f"{idx + 1}\n{start} --> {end}\n{chunk}\n\n")
+            f.write(f"{idx + 1}\n{fmt(idx * chunk_dur)} --> {fmt((idx + 1) * chunk_dur)}\n{chunk}\n\n")
 
-def create_whoosh_sfx(output_path="whoosh.mp3"):
-    if os.path.exists(output_path):
-        return output_path
-    subprocess.run([
-        "ffmpeg", "-y",
-        "-f", "lavfi", "-i", "anoisesrc=d=0.45:c=pink:a=0.25",
-        "-af", "lowpass=f=1100,afade=t=in:st=0:d=0.22,afade=t=out:st=0.22:d=0.23",
-        output_path
-    ], check=True)
-    return output_path
+
+def create_whoosh(work_dir):
+    whoosh_path = os.path.join(work_dir, "whoosh.mp3")
+    run_cmd([
+        "ffmpeg", "-y", "-f", "lavfi", "-i", "anoisesrc=d=0.40:c=pink:a=0.22",
+        "-af", "lowpass=f=1000,afade=t=in:st=0:d=0.20,afade=t=out:st=0.20:d=0.20",
+        whoosh_path
+    ])
+    return whoosh_path
+
+
+def get_motion_filter(scene_idx, total_frames):
+    mode = scene_idx % 4
+    if mode == 0:    # Smooth Zoom-In
+        z, x, y = f"1+0.20*on/{total_frames}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    elif mode == 1:  # Smooth Zoom-Out
+        z, x, y = f"1.20-0.20*on/{total_frames}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    elif mode == 2:  # Smooth Pan Left -> Right
+        z, x, y = "1.18", f"(iw-iw/zoom)*on/{total_frames}", "ih/2-(ih/zoom/2)"
+    else:            # Smooth Pan Right -> Left
+        z, x, y = "1.18", f"(iw-iw/zoom)*(1-on/{total_frames})", "ih/2-(ih/zoom/2)"
+
+    return (
+        f"scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
+        f"zoompan=z='{z}':x='{x}':y='{y}':d={total_frames}:s=1080x1920:fps={FPS}"
+    )
+
 
 def main():
     with open("scenes.json", "r", encoding="utf-8") as f:
-        data = json.load(f)
+        scenes = json.load(f).get("scenes", [])
 
-    voice = data.get("voice", "ur-PK-AsadNeural")
-    scenes = data.get("scenes", [])
-    clip_files = []
-    clip_durations = []
-    last_good_img = None
-    whoosh_file = create_whoosh_sfx()
+    if not scenes:
+        raise ValueError("scenes.json is empty!")
 
-    for i, scene in enumerate(scenes):
-        img_path = f"scene_{i}.jpg"
-        audio_path = f"scene_{i}.mp3"
-        mixed_audio = f"mixed_{i}.mp3"
-        srt_path = f"scene_{i}.srt"
-        clip_path = f"scene_{i}.mp4"
-
-        print(f"Processing Scene {i+1}...")
-        download_image(scene["imagePrompt"], img_path, fallback_path=last_good_img)
-        last_good_img = img_path
-        generate_audio(scene["narration"], voice, audio_path)
-
-        duration = get_audio_duration(audio_path) + 0.35
-        total_frames = int(math.ceil(duration * 30))
-        create_srt(scene["narration"], duration - 0.35, srt_path)
-
-        if i > 0:
-            subprocess.run([
-                "ffmpeg", "-y", "-i", audio_path, "-i", whoosh_file,
-                "-filter_complex", "[0:a]apad=pad_dur=0.35[a0];[a0][1:a]amix=inputs=2:duration=first:dropout_transition=0[out]",
-                "-map", "[out]", "-ar", "44100", "-ac", "2", mixed_audio
-            ], check=True)
-        else:
-            subprocess.run([
-                "ffmpeg", "-y", "-i", audio_path,
-                "-af", "apad=pad_dur=0.35", "-ar", "44100", "-ac", "2", mixed_audio
-            ], check=True)
-
-        if i % 3 == 0:
-            zoom_expr = "min(zoom+0.0018,1.25)"
-            x_expr = "iw/2-(iw/zoom/2)"
-        elif i % 3 == 1:
-            zoom_expr = "if(lte(zoom,1.0),1.25,max(1.0,zoom-0.0018))"
-            x_expr = "iw/2-(iw/zoom/2)"
-        else:
-            zoom_expr = "1.18"
-            x_expr = "min(max(0,(iw-iw/zoom)*on/duration),iw-iw/zoom)"
+    with tempfile.TemporaryDirectory() as work_dir:
+        whoosh_file = create_whoosh(work_dir)
+        clip_files, clip_durations = [], []
 
         subtitle_style = (
-            "FontName=Noto Sans Arabic,FontSize=20,Bold=1,PrimaryColour=&H0000FFFF,"
+            "FontName=Noto Sans Arabic,FontSize=21,Bold=1,PrimaryColour=&H0000FFFF,"
             "OutlineColour=&H00000000,BackColour=&H80000000,BorderStyle=1,Outline=2.5,Shadow=1,"
-            "Alignment=2,MarginV=60"
+            "Alignment=2,MarginV=65"
         )
 
-        vf_filter = (
-            f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
-            f"eq=contrast=1.08:saturation=1.18,"
-            f"zoompan=z='{zoom_expr}':x='{x_expr}':y='ih/2-(ih/zoom/2)':d={total_frames}:s=1080x1920:fps=30,"
-            f"vignette=PI/4,"
-            f"drawtext=text='{CHANNEL_NAME}':fontsize=38:fontcolor=white@0.75:x=(w-text_w)/2:y=110:shadowcolor=black@0.8:shadowx=2:shadowy=2,"
-            f"subtitles={srt_path}:force_style='{subtitle_style}'"
-        )
+        for i, scene in enumerate(scenes):
+            print(f"--- Processing Scene {i + 1}/{len(scenes)} ---")
+            img_path = os.path.join(work_dir, f"scene_{i}.jpg")
+            audio_path = os.path.join(work_dir, f"scene_{i}.mp3")
+            mixed_audio = os.path.join(work_dir, f"mixed_{i}.mp3")
+            srt_path = os.path.join(work_dir, f"scene_{i}.srt")
+            clip_path = os.path.join(work_dir, f"scene_{i}.mp4")
 
-        subprocess.run([
-            "ffmpeg", "-y",
-            "-loop", "1", "-i", img_path,
-            "-i", mixed_audio,
-            "-vf", vf_filter,
-            "-c:v", "libx264", "-preset", "fast",
+            # صرف Gemini سے تصویر اور آواز
+            generate_image_gemini(scene["imagePrompt"], img_path)
+            generate_audio_gemini(scene["narration"], audio_path, work_dir)
+
+            speech_dur = get_duration(audio_path)
+            duration = speech_dur + 0.35
+            total_frames = int(math.ceil(duration * FPS))
+            create_srt(scene["narration"], speech_dur, srt_path)
+
+            if i > 0:
+                run_cmd([
+                    "ffmpeg", "-y", "-i", audio_path, "-i", whoosh_file,
+                    "-filter_complex", "[0:a]apad=pad_dur=0.35[a0];[a0][1:a]amix=inputs=2:duration=first:dropout_transition=0[out]",
+                    "-map", "[out]", "-ar", "44100", "-ac", "2", mixed_audio
+                ])
+            else:
+                run_cmd([
+                    "ffmpeg", "-y", "-i", audio_path,
+                    "-af", "apad=pad_dur=0.35", "-ar", "44100", "-ac", "2", mixed_audio
+                ])
+
+            escaped_srt = srt_path.replace("\\", "/").replace(":", "\\:")
+            vf_filter = (
+                f"{get_motion_filter(i, total_frames)},"
+                f"eq=contrast=1.08:saturation=1.18,"
+                f"vignette=PI/4,"
+                f"drawtext=text='{CHANNEL_NAME}':fontsize=38:fontcolor=white@0.80:x=(w-text_w)/2:y=110:shadowcolor=black@0.8:shadowx=2:shadowy=2,"
+                f"subtitles='{escaped_srt}':force_style='{subtitle_style}'"
+            )
+
+            run_cmd([
+                "ffmpeg", "-y", "-loop", "1", "-i", img_path, "-i", mixed_audio,
+                "-vf", vf_filter, "-c:v", "libx264", "-preset", "fast", "-crf", "22",
+                "-c:a", "aac", "-b:a", "192k", "-pix_fmt", "yuv420p",
+                "-t", str(duration), clip_path
+            ])
+
+            clip_files.append(clip_path)
+            clip_durations.append(duration)
+
+        # Smooth xfade Transitions
+        merged_path = os.path.join(work_dir, "merged.mp4")
+        trans_dur = 0.35
+        transitions = ["slideleft", "fadeblack", "wipeup", "smoothright", "circleopen"]
+
+        if len(clip_files) > 1:
+            inputs = []
+            for c in clip_files:
+                inputs.extend(["-i", c])
+
+            filters, v_curr, a_curr = [], "[0:v]", "[0:a]"
+            offset = clip_durations[0] - trans_dur
+
+            for idx in range(1, len(clip_files)):
+                t_name = transitions[(idx - 1) % len(transitions)]
+                v_next, a_next = f"[v{idx}]", f"[a{idx}]"
+                filters.append(f"{v_curr}[{idx}:v]xfade=transition={t_name}:duration={trans_dur}:offset={offset:.2f}{v_next}")
+                filters.append(f"{a_curr}[{idx}:a]acrossfade=d={trans_dur}{a_next}")
+                v_curr, a_curr = v_next, a_next
+                offset += clip_durations[idx] - trans_dur
+
+            run_cmd([
+                "ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filters),
+                "-map", v_curr, "-map", a_curr,
+                "-c:v", "libx264", "-preset", "fast", "-crf", "22", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "192k", merged_path
+            ])
+        else:
+            shutil.copy(clip_files[0], merged_path)
+
+        # Final Polish: Progress Bar + Logo + BGM (Single Pass)
+        total_dur = get_duration(merged_path)
+        bgm_file = find_asset("bgm", [".mp3", ".wav", ".m4a"])
+        logo_file = find_asset("logo", [".png", ".jpg", ".jpeg", ".webp"])
+
+        final_inputs = ["-i", merged_path]
+        fc_parts = [f"[0:v]drawbox=x=0:y=ih-12:w='iw*t/{total_dur:.2f}':h=12:color=yellow@0.9:t=fill[vbar]"]
+        v_out = "[vbar]"
+
+        input_idx = 1
+        if logo_file:
+            print(f"Adding logo: {logo_file}")
+            final_inputs.extend(["-i", logo_file])
+            fc_parts.append(f"[{input_idx}:v]scale=150:-1[lg];{v_out}[lg]overlay=W-w-40:40[vfinal]")
+            v_out = "[vfinal]"
+            input_idx += 1
+
+        if bgm_file:
+            print(f"Adding BGM: {bgm_file}")
+            final_inputs.extend(["-stream_loop", "-1", "-i", bgm_file])
+            fc_parts.append(f"[{input_idx}:a]volume=0.16[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[afinal]")
+            a_out = "[afinal]"
+        else:
+            a_out = "0:a"
+
+        run_cmd([
+            "ffmpeg", "-y", *final_inputs,
+            "-filter_complex", ";".join(fc_parts),
+            "-map", v_out, "-map", a_out,
+            "-c:v", "libx264", "-preset", "fast", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "192k",
-            "-pix_fmt", "yuv420p",
-            "-t", str(duration),
-            clip_path
-        ], check=True)
-
-        clip_files.append(clip_path)
-        clip_durations.append(duration)
-
-    trans_dur = 0.35
-    transitions = ["slideleft", "fade", "wipeup", "smoothright"]
-    inputs = []
-    for clip in clip_files:
-        inputs.extend(["-i", clip])
-
-    filter_parts = []
-    v_curr = "[0:v]"
-    a_curr = "[0:a]"
-    offset = clip_durations[0] - trans_dur
-
-    for idx in range(1, len(clip_files)):
-        t_name = transitions[(idx - 1) % len(transitions)]
-        v_next = f"[v{idx}]"
-        a_next = f"[a{idx}]"
-        filter_parts.append(f"{v_curr}[{idx}:v]xfade=transition={t_name}:duration={trans_dur}:offset={offset:.2f}{v_next}")
-        filter_parts.append(f"{a_curr}[{idx}:a]acrossfade=d={trans_dur}{a_next}")
-        v_curr = v_next
-        a_curr = a_next
-        offset += clip_durations[idx] - trans_dur
-
-    raw_output = "raw_output.mp4"
-    if len(clip_files) > 1:
-        subprocess.run([
-            "ffmpeg", "-y", *inputs,
-            "-filter_complex", ";".join(filter_parts),
-            "-map", v_curr, "-map", a_curr,
-            "-c:v", "libx264", "-preset", "fast", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k",
-            raw_output
-        ], check=True)
-    else:
-        shutil.copy(clip_files[0], raw_output)
-
-    # ریپو میں سے bgm اور logo کی فائل خودکار ڈھونڈنا (چاہے نام بڑے یا چھوٹے حروف میں ہو)
-    def find_asset(prefix, exts):
-        for fname in os.listdir("."):
-            low = fname.lower()
-            if low.startswith(prefix) and any(low.endswith(ext) for ext in exts):
-                return fname
-        return None
-
-    bgm_file = find_asset("bgm", [".mp3", ".wav", ".m4a"])
-    if bgm_file:
-        print(f"Adding background music: {bgm_file}")
-        subprocess.run([
-            "ffmpeg", "-y", "-i", raw_output, "-stream_loop", "-1", "-i", bgm_file,
-            "-filter_complex", "[1:a]volume=0.18[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
-            "-map", "0:v", "-map", "[aout]",
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
             "output.mp4"
-        ], check=True)
-    else:
-        print("WARNING: No bgm file found in repo!")
-        shutil.copy(raw_output, "output.mp4")
+        ])
 
-    logo_file = find_asset("logo", [".png", ".jpg", ".jpeg", ".webp"])
-    if logo_file:
-        print(f"Adding channel logo: {logo_file}")
-        shutil.move("output.mp4", "temp_no_logo.mp4")
-        subprocess.run([
-            "ffmpeg", "-y", "-i", "temp_no_logo.mp4", "-i", logo_file,
-            "-filter_complex", "[1:v]scale=150:-1[lg];[0:v][lg]overlay=W-w-40:40",
-            "-c:a", "copy", "output.mp4"
-        ], check=True)
-    else:
-        print("WARNING: No logo file found in repo!")
+        print("100% Gemini Pro output.mp4 created successfully!")
 
-    print("Final Gemini Pro output.mp4 created successfully!")
 
 if __name__ == "__main__":
     main()
