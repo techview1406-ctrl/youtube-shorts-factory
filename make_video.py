@@ -315,26 +315,39 @@ def main():
     else:
         shutil.copy(clip_files[0], raw_output)
 
-    if os.path.exists("bgm.mp3"):
-        print("Adding background music (bgm.mp3)...")
+    # ریپو میں سے bgm اور logo کی فائل خودکار ڈھونڈنا (چاہے نام بڑے یا چھوٹے حروف میں ہو)
+    def find_asset(prefix, exts):
+        for fname in os.listdir("."):
+            low = fname.lower()
+            if low.startswith(prefix) and any(low.endswith(ext) for ext in exts):
+                return fname
+        return None
+
+    bgm_file = find_asset("bgm", [".mp3", ".wav", ".m4a"])
+    if bgm_file:
+        print(f"Adding background music: {bgm_file}")
         subprocess.run([
-            "ffmpeg", "-y", "-i", raw_output, "-stream_loop", "-1", "-i", "bgm.mp3",
-            "-filter_complex", "[1:a]volume=0.12[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+            "ffmpeg", "-y", "-i", raw_output, "-stream_loop", "-1", "-i", bgm_file,
+            "-filter_complex", "[1:a]volume=0.18[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]",
             "-map", "0:v", "-map", "[aout]",
             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
             "output.mp4"
         ], check=True)
     else:
+        print("WARNING: No bgm file found in repo!")
         shutil.copy(raw_output, "output.mp4")
 
-    if os.path.exists("logo.png"):
-        print("Adding channel logo (logo.png)...")
+    logo_file = find_asset("logo", [".png", ".jpg", ".jpeg", ".webp"])
+    if logo_file:
+        print(f"Adding channel logo: {logo_file}")
         shutil.move("output.mp4", "temp_no_logo.mp4")
         subprocess.run([
-            "ffmpeg", "-y", "-i", "temp_no_logo.mp4", "-i", "logo.png",
-            "-filter_complex", "[1:v]scale=140:-1[lg];[0:v][lg]overlay=W-w-40:40",
+            "ffmpeg", "-y", "-i", "temp_no_logo.mp4", "-i", logo_file,
+            "-filter_complex", "[1:v]scale=150:-1[lg];[0:v][lg]overlay=W-w-40:40",
             "-c:a", "copy", "output.mp4"
         ], check=True)
+    else:
+        print("WARNING: No logo file found in repo!")
 
     print("Final Gemini Pro output.mp4 created successfully!")
 
