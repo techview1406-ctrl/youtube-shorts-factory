@@ -1,21 +1,21 @@
 {
-  "voice": "en-US-AndrewNeural",
+  "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "In northern Tanzania lies Lake Natron, a crimson body of water so chemically extreme it literally turns unsuspecting creatures into calcified stone statues.",
-      "imagePrompt": "Hyperrealistic aerial cinematic shot of a blood-red mineral lake in an arid volcanic landscape, steaming toxic caustic waters, ominous lighting, 8k resolution"
+      "narration": "جولائی 1518 میں فرانس کے شہر اسٹراسبرگ کی سڑکوں پر ایک عورت نے اچانک رقص شروع کیا، مگر یہ کوئی جشن نہیں تھا بلکہ موت کا بھیانک آغاز تھا۔",
+      "imagePrompt": "Cinematic dark medieval European cobblestone street in 1518, a solitary peasant woman frantically dancing in worn clothes under an ominous overcast sky, hyper-realistic, dramatic chiaroscuro lighting, 8k"
     },
     {
-      "narration": "With alkalinity matching pure ammonia and temperatures reaching one hundred forty degrees, any animal that crashes into the reflective surface dies rapidly.",
-      "imagePrompt": "Close-up macro shot of a preserved calcified bat turned into a chalky petrified statue perched on salt crust beside red caustic water"
+      "narration": "چند ہی دنوں میں سینکڑوں لوگ اس پُراسرار جنون کا شکار ہو گئے۔ وہ بغیر رکے دن رات ناچتے رہے، یہاں تک کہ پاؤں سے خون بہنے لگا۔",
+      "imagePrompt": "Crowd of exhausted medieval peasants dancing chaotically on old cobblestones, distressed expressions, tattered clothing, dusty atmospheric mist, photorealistic historical drama style"
     },
     {
-      "narration": "Surrounding volcanic ash saturates the lake with sodium carbonate, the exact compound ancient Egyptians used to mummify pharaohs, perfectly preserving fallen wildlife forever.",
-      "imagePrompt": "Dramatic wide angle shot of volcanic rifts leaking mineral rich sodium carbonate powder into glowing crimson water, eerie chemical mist swirling"
+      "narration": "طبیبوں نے عجیب مشورہ دیا کہ انہیں ناچنے دیا جائے! انہوں نے سٹیج بنایا اور موسیقار بلائے، جس نے حالات کو مزید بدترین اور جان لیوا بنا دیا۔",
+      "imagePrompt": "A wooden medieval town square stage with medieval musicians playing horns and drums, panicked citizens dancing wildly around them, grim gloomy atmosphere, cinematic depth of field"
     },
     {
-      "narration": "Yet, against all odds, millions of lesser flamingos safely breed here, using this lethal cauldron as an impenetrable fortress against hungry predators.",
-      "imagePrompt": "Cinematic shot of thousands of vibrant pink flamingos thriving on the shallow red mineral lake against a dramatic golden hour volcano backdrop"
+      "narration": "درجنوں لوگ دل کا دورہ پڑنے اور تھکن سے ہلاک ہو گئے۔ سائنسدان آج بھی حیران ہیں کہ کیا یہ فنگس کا زہر تھا یا اجتماعی نفسیاتی جنون؟",
+      "imagePrompt": "Overhead cinematic wide shot of a medieval European town square in silence, fallen exhausted figures resting on stone pavement, eerie morning fog, photorealistic, haunting mood"
     }
   ]
 }
