@@ -1,0 +1,21 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "scenes": [
+    {
+      "narration": "This 600-year-old book is completely driving cryptographers insane. Found in an Italian monastery, the Voynich Manuscript is written in an entirely unknown alphabet.",
+      "imagePrompt": "A close up of ancient weathered parchment covered in strange handwritten script and bizarre diagrams, dramatic moody lighting, cinematic, 8k"
+    },
+    {
+      "narration": "Even top World War Two codebreakers failed to crack it. Its pages are filled with bizarre botanical drawings of plants that do not exist on Earth.",
+      "imagePrompt": "A mysterious medieval manuscript opened to a page showing surreal, impossible glowing alien plants, dark atmospheric room, cinematic depth of field"
+    },
+    {
+      "narration": " Alongside naked figures bathing in glowing green liquids. To this day, nobody knows if it is an elaborate medieval hoax or the ultimate lost science journal.",
+      "imagePrompt": "Macro shot of strange medieval illustrations of human figures interacting with glowing chemical flasks, mystical and eerie mood, cinematic lighting"
+    },
+    {
+      "narration": "What secrets is it hiding? Drop a comment on what you think this mysterious language actually means and subscribe for more hidden history.",
+      "imagePrompt": "An ancient leather-bound book snapping shut with dust particles floating in a beam of light, mysterious and suspenseful atmosphere, cinematic 8k"
+    }
+  ]
+}
