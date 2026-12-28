@@ -2,20 +2,20 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "جولائی 1518 میں فرانس کے شہر اسٹراسبرگ کی سڑکوں پر ایک عورت نے اچانک رقص شروع کیا، مگر یہ کوئی جشن نہیں تھا بلکہ موت کا بھیانک آغاز تھا۔",
-      "imagePrompt": "Cinematic dark medieval European cobblestone street in 1518, a solitary peasant woman frantically dancing in worn clothes under an ominous overcast sky, hyper-realistic, dramatic chiaroscuro lighting, 8k"
+      "narration": "Kya aap jante hain ke insano ne zameen ke andar 12 kilometer gehra surakh kiya tha? Yeh hai Russia ka badnaam aur pur-asrar Kola Superdeep Borehole!",
+      "imagePrompt": "Cinematic wide shot of a massive Soviet industrial drilling tower standing isolated in a bleak, snowy Arctic landscape, gloomy atmospheric overcast lighting, photorealistic, 8k."
     },
     {
-      "narration": "چند ہی دنوں میں سینکڑوں لوگ اس پُراسرار جنون کا شکار ہو گئے۔ وہ بغیر رکے دن رات ناچتے رہے، یہاں تک کہ پاؤں سے خون بہنے لگا۔",
-      "imagePrompt": "Crowd of exhausted medieval peasants dancing chaotically on old cobblestones, distressed expressions, tattered clothing, dusty atmospheric mist, photorealistic historical drama style"
+      "narration": "Saal 1970 mein Soviet science-dano ne zameen ki teh tak pohnchne ke liye drilling shuru ki, magar 12,262 meters par pohnchte hi achanak sab ruk gaya.",
+      "imagePrompt": "Dramatic cross-section view of a massive titanium drill piercing deep into the dark molten layers of the Earth's crust, fiery sparks and subterranean pressure, hyper-realistic."
     },
     {
-      "narration": "طبیبوں نے عجیب مشورہ دیا کہ انہیں ناچنے دیا جائے! انہوں نے سٹیج بنایا اور موسیقار بلائے، جس نے حالات کو مزید بدترین اور جان لیوا بنا دیا۔",
-      "imagePrompt": "A wooden medieval town square stage with medieval musicians playing horns and drums, panicked citizens dancing wildly around them, grim gloomy atmosphere, cinematic depth of field"
+      "narration": "Gehrayi mein darja-e-hararat 180 degree Celsius tak chala gaya, jahan garmi ki wajah se unki mazboot tareen steel drills pighal kar mitti banne lagi theen.",
+      "imagePrompt": "Close-up of superheated glowing-red drill teeth buckling and melting inside a claustrophobic subterranean cavern filled with toxic steam and heat distortion, cinematic 8k."
     },
     {
-      "narration": "درجنوں لوگ دل کا دورہ پڑنے اور تھکن سے ہلاک ہو گئے۔ سائنسدان آج بھی حیران ہیں کہ کیا یہ فنگس کا زہر تھا یا اجتماعی نفسیاتی جنون؟",
-      "imagePrompt": "Overhead cinematic wide shot of a medieval European town square in silence, fallen exhausted figures resting on stone pavement, eerie morning fog, photorealistic, haunting mood"
+      "narration": "Aakhir kar yeh project band kar diya gaya. Aaj yeh surakh aik chotey rusted dhabbe se band hai, jahan se ajeeb aawazein aane ki afwahein hain!",
+      "imagePrompt": "Low angle close-up of a small rusted steel cap heavily bolted shut on a cracked concrete floor inside an eerie abandoned Russian laboratory, dim dramatic shadows."
     }
   ]
 }
