@@ -41,61 +41,50 @@ def find_asset(prefix, exts):
 def generate_image_gemini(prompt, output_path):
     api_key = get_api_key()
     clean_prompt = (
-        f"Generate a vertical 9:16 portrait image: {prompt}. "
-        f"Photorealistic, cinematic lighting, 8k ultra detailed, dramatic atmosphere, strictly no text or letters."
+        f"{prompt}, vertical 9:16 portrait, photorealistic, "
+        f"cinematic lighting, 8k ultra detailed, dramatic atmosphere, no text"
     )
 
-    # 1. پہلے Gemini Native Image ماڈلز ٹرائی کریں (generateContent کے ذریعے)
-    native_models = [
-        "gemini-2.5-flash-image",
-        "gemini-2.0-flash-exp-image-generation",
-    ]
-    for model in native_models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        payload = {
-            "contents": [{"parts": [{"text": clean_prompt}]}],
-            "generationConfig": {"responseModalities": ["IMAGE"]},
-        }
-        for attempt in range(1, 3):
-            try:
-                r = requests.post(url, json=payload, timeout=90)
-                if r.status_code == 200:
-                    parts = r.json()["candidates"][0]["content"]["parts"]
-                    for part in parts:
-                        if "inlineData" in part:
-                            with open(output_path, "wb") as f:
-                                f.write(base64.b64decode(part["inlineData"]["data"]))
-                            print(f"Image generated via {model} (attempt {attempt}).")
-                            time.sleep(3)
-                            return
-                print(f"{model} attempt {attempt} failed ({r.status_code}): {r.text[:160]}")
-                if r.status_code == 404:
-                    break
-            except Exception as e:
-                print(f"{model} error: {e}")
-            time.sleep(4)
-
-    # 2. اگر اوپر والے نہ چلیں تو Imagen 4 ٹرائی کریں
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key={api_key}"
+    # 1. پہلے Gemini ٹرائی کریں (اگر بلنگ آن ہو تو یہی چلے گا)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}"
     payload = {
-        "instances": [{"prompt": clean_prompt}],
-        "parameters": {"sampleCount": 1, "aspectRatio": "9:16"},
+        "contents": [{"parts": [{"text": f"Generate a vertical 9:16 image: {clean_prompt}"}]}],
+        "generationConfig": {"responseModalities": ["IMAGE"]},
     }
     try:
-        r = requests.post(url, json=payload, timeout=90)
+        r = requests.post(url, json=payload, timeout=60)
         if r.status_code == 200:
-            preds = r.json().get("predictions", [])
-            if preds and "bytesBase64Encoded" in preds[0]:
+            for part in r.json()["candidates"][0]["content"]["parts"]:
+                if "inlineData" in part:
+                    with open(output_path, "wb") as f:
+                        f.write(base64.b64decode(part["inlineData"]["data"]))
+                    print("Image generated via Gemini 2.5 Flash Image.")
+                    time.sleep(2)
+                    return
+        print(f"Gemini Image skipped ({r.status_code}), using Pollinations Flux...")
+    except Exception as e:
+        print(f"Gemini Image error: {e}")
+
+    # 2. فری ہائی کوالٹی متبادل: Pollinations Flux (عین پرامپٹ کے مطابق، کوئی رینڈم فوٹو نہیں)
+    encoded = urllib.parse.quote(clean_prompt[:300])
+    pol_url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&model=flux&nologo=true&seed={int(time.time())}"
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    for attempt in range(1, 5):
+        try:
+            r = requests.get(pol_url, headers=headers, timeout=90)
+            if r.status_code == 200 and len(r.content) > 10000:
                 with open(output_path, "wb") as f:
-                    f.write(base64.b64decode(preds[0]["bytesBase64Encoded"]))
-                print("Image generated via imagen-4.0-generate-001.")
+                    f.write(r.content)
+                print(f"Image generated via Pollinations Flux (attempt {attempt}).")
                 time.sleep(3)
                 return
-        print(f"Imagen 4 failed ({r.status_code}): {r.text[:160]}")
-    except Exception as e:
-        print(f"Imagen 4 error: {e}")
+            print(f"Pollinations attempt {attempt} failed ({r.status_code}).")
+        except Exception as e:
+            print(f"Pollinations attempt {attempt} error: {e}")
+        time.sleep(5)
 
-    raise RuntimeError(f"All Gemini image models failed for prompt: {prompt}")
+    raise RuntimeError(f"Image generation failed for prompt: {prompt}")
 
 
 def generate_audio_gemini(text, output_path, work_dir):
