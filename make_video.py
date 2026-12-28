@@ -12,7 +12,7 @@ from gtts import gTTS
 # ==========================================
 # اپنے چینل کی برینڈنگ اور وائس سیٹنگز
 # ==========================================
-CHANNEL_NAME = "@MyUrduShorts"          # یہاں اپنے چینل کا نام یا ہینڈل لکھیں
+CHANNEL_NAME = "@eols"          # یہاں اپنے چینل کا نام یا ہینڈل لکھیں
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
 GEMINI_VOICE = "Puck"                   # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
 VOICE_SPEED = "+18%"                    # بیک اپ edge-tts کے لیے رفتار
