@@ -2,20 +2,20 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "1997 mein samundar ki gehrai se aane wali ek aisi aawaz record hui, jisne dunya bhar ke scientists ko dahshat mein mubtala kar diya.",
-      "imagePrompt": "Cinematic visual of deep dark ocean waters, glowing sonar wave frequencies pulsing through the deep abyss, hyper-realistic, dramatic moody blue lighting, 8k."
+      "narration": "کیا آپ جانتے ہیں کہ پہلا کمپیوٹر آج سے دو ہزار سال پہلے یونان میں بنا تھا؟ سمندر کی گہرائیوں سے ملنے والی اس ایجاد نے سائنسدانوں کو ہلا کر رکھ دیا۔",
+      "imagePrompt": "Cinematic close-up of an ancient, heavily corroded bronze gear mechanism resting on the dark ocean floor, lit by a diver underwater flashlight, volumetric rays, 8k resolution"
     },
     {
-      "narration": "Yeh aawaz kisi blue whale se bhi hazaron guna zyada taqatwar thi aur 5,000 kilometer door lage sensors ne isay ba-asani pakad liya.",
-      "imagePrompt": "A vintage 1990s scientific control room with glowing green sonar screens, audio spectrograph monitors spiking dramatically, oceanographic researchers looking stunned, cinematic lighting."
+      "narration": "انیس سو ایک میں یونانی غوطہ خوروں کو ایک قدیم جہاز کے ملبے سے اینٹیکی تھیرا میکانزم ملا، جو پیتل کے پیچیدہ گیئرز اور پہیوں سے بنا ایک پر اسرار آلہ تھا۔",
+      "imagePrompt": "Dramatic underwater discovery scene of vintage deep-sea divers recovering an encrusted mechanical artifact from an ancient sunken Roman galley, cinematic moody lighting"
     },
     {
-      "narration": "Kuch logon ne daawa kiya ke paani ke neechay koi azeem-ul-jussa makhlooq chhupi hui hai, jo insani soch se kahin zyada badi hai.",
-      "imagePrompt": "Gigantic mythical sea leviathan silhouette swimming beneath dark churning ocean waves, bioluminescent glowing particles, Lovecraftian scale, hyper-detailed, cinematic."
+      "narration": "جدید ایکسرے سکینز نے انکشاف کیا کہ یہ حیرت انگیز مشین چاند گرہن، سورج گرہن اور سیاروں کی حرکت کی بالکل درست پیش گوئی کرنے والا دنیا کا پہلا اینالاگ کمپیوٹر تھا۔",
+      "imagePrompt": "High-tech holographic 3D cutaway visualization of intricate interlocking bronze gear wheels rotating with precision, glowing celestial orbits in background, photorealistic rendering"
     },
     {
-      "narration": "Lekin haqeeqat yeh nikli ke yeh aawaz Antarctica ke barfani tode tootne ki thi, magar kya samundar ke saare raaz sach mein khul chukay hain?",
-      "imagePrompt": "A massive Antarctic iceberg cracking and collapsing into the freezing dark ocean with powerful shockwaves, dramatic aerial angle, cinematic documentary style, photorealistic."
+      "narration": "اتنی شاندار اور جدید ترین ٹیکنالوجی اس دور میں کیسے ممکن ہوئی؟ یہ راز آج تک ایک پراسرار معمہ ہے۔ سائنس کے مزید حیرت انگیز حقائق کے لیے سبسکرائب کیجیے۔",
+      "imagePrompt": "An ancient Greek philosopher on an open stone observatory at night holding an ornate mechanical astrolabe under a brilliant star-filled cosmos, cinematic epic atmosphere"
     }
   ]
 }
