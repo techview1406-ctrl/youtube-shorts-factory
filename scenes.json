@@ -2,52 +2,48 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ ایسے جاندار کو جانتے ہیں جو ابلتے ہوئے پانی میں بھی زندہ رہ سکتا ہے؟",
-      "imagePrompt": "A microscopic view of a strange alien-like creature moving inside boiling bubbling water, cinematic lighting, photorealistic, 8k."
+      "narration": "کیا آپ ایک ایسے جاندار کو جانتے ہیں جسے موت بھی نہیں ڈرا سکتی؟",
+      "imagePrompt": "A cinematic dark microscopic view of a strange alien-like micro creature, dramatic lighting, 8k"
     },
     {
-      "narration": "زمین پر ایک ایسا غیبی جاندار موجود ہے جو موت کو بھی شکست دے دیتا ہے۔",
-      "imagePrompt": "A mysterious tiny creature glowing softly in a dark microscopic environment, cinematic, highly detailed, photorealistic."
+      "narration": "جی ہاں، ہم بات کر رہے ہیں ٹارڈیگریڈ کی جسے واٹر بیئر بھی کہتے ہیں۔",
+      "imagePrompt": "Close up photorealistic image of a cute water bear tardigrade walking on green aquatic moss"
     },
     {
-      "narration": "یہ ہے ٹارڈی گریڈ، جسے دنیا بھر میں واٹر بیئر کے نام سے جانا جاتا ہے۔",
-      "imagePrompt": "A close-up photorealistic image of a tardigrade water bear on a green moss leaf, highly detailed macro photography."
+      "narration": "یہ خوردنی جاندار دنیا کا سب سے زیادہ طاقتور اور سخت جان ترین جانور مانا جاتا ہے۔",
+      "imagePrompt": "A microscopic tardigrade standing strong against harsh winds and extreme conditions, cinematic"
     },
     {
-      "narration": "یہ خوردبینی جاندار سائز میں صرف ایک ملی میٹر جتنا چھوٹا ہوتا ہے۔",
-      "imagePrompt": "A tiny microscopic tardigrade standing on a needle tip, dramatic lighting, sharp focus, photorealistic."
+      "narration": "یہ آتش فشاں کے کھولتے ہوئے لاوے میں بھی زندہ رہنے کی صلاحیت رکھتا ہے۔",
+      "imagePrompt": "A tiny tardigrade glowing brightly near molten flowing hot volcanic lava, hyper-realistic"
     },
     {
-      "narration": "لیکن اس کے اندر چھپی طاقتیں دنیا کے بڑے بڑے سائنسدانوں کو بھی حیران کرتی ہیں۔",
-      "imagePrompt": "A scientist in a modern laboratory looking at a digital microscope screen showing a glowing tardigrade, cinematic."
+      "narration": "صرف یہی نہیں، یہ جاندار خلا کے بے رحم ویکیوم میں بھی بالکل محفوظ رہتا ہے۔",
+      "imagePrompt": "A tardigrade floating in the dark deep outer space with planet Earth in the background, cinematic"
     },
     {
-      "narration": "جب زمین پر پانی خشک ہو جائے تو یہ جاندار ایک انوکھی حالت اختیار کرتا ہے۔",
-      "imagePrompt": "A tardigrade curling up into a barrel-shaped dehydrated form on dry cracked soil, macro shot, photorealistic."
+      "narration": "جب ماحول سخت ہو جائے تو یہ اپنی میٹابولزم کو تقریباً مکمل طور پر بند کر لیتا ہے۔",
+      "imagePrompt": "A microscopic creature curling up into a protective dormant ball shape, glowing blue aura"
     },
     {
-      "narration": "اس حالت میں اس کا جسم اپنی اندرونی تمام نمی کو باہر نکال دیتا ہے۔",
-      "imagePrompt": "Abstract microscopic view of moisture particles evaporating from a tiny organism, cinematic lighting, 8k."
+      "narration": "یہ بغیر پانی کے دہائیوں تک زندہ رہنے کا انوکھا اور حیرت انگیز ریکارڈ رکھتا ہے۔",
+      "imagePrompt": "Extremely dry cracked desert earth with a microscopic glowing tardigrade surviving inside, macro shot"
     },
     {
-      "narration": "اس کی میٹابولزم کی رفتار بالکل رک جاتی ہے اور زندگی معطل ہو جاتی ہے۔",
-      "imagePrompt": "A frozen microscopic creature suspended inside a crystal clear drop of ice, cinematic macro photography."
+      "narration": "سائنسدانوں نے اسے ریڈی ایشن کے خطرناک ترین ٹیسٹ سے گزارا لیکن یہ پھر بھی بچ گیا۔",
+      "imagePrompt": "Scientific laboratory laser beams shining on a microscopic tardigrade, glowing green energy"
     },
     {
-      "narration": "یہ شدید ترین سردی یعنی منفی دو سو ڈگری سینٹی گریڈ برداشت کر سکتا ہے۔",
-      "imagePrompt": "A tiny tardigrade surrounded by glowing blue ice crystals in extreme polar conditions, photorealistic."
+      "narration": "کیا آپ کو معلوم ہے کہ اس کا سائز صرف ایک ملی میٹر کے چھوٹے سے حصے جتنا ہوتا ہے؟",
+      "imagePrompt": "A tardigrade sitting on the sharp tip of a human sewing needle, extreme macro photography"
     },
     {
-      "narration": "حیرت کی بات یہ ہے کہ یہ خلاء کے زہریلے ماحول میں بھی زندہ رہ چکا ہے۔",
-      "imagePrompt": "A tardigrade floating in outer space with planet Earth and bright stars in the background, cinematic, 8k."
+      "narration": "قدرت کے اس انوکھے عجوبے کے بارے میں جان کر ہر عقل مند انسان دنگ رہ جاتا ہے۔",
+      "imagePrompt": "A glowing holographic projection of a tardigrade floating in a modern futuristic science lab"
     },
     {
-      "narration": "یہ خطرناک تابکاری اور ریڈی ایشن کو بھی باآسانی شکست دینے کی صلاحیت رکھتا ہے۔",
-      "imagePrompt": "A microscopic creature glowing with green energy resisting cosmic radiation waves, cinematic, photorealistic."
-    },
-    {
-      "narration": "مزید ایسے حیرت انگیز حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
-      "imagePrompt": "A vibrant YouTube subscribe button animation over a fascinating nature background, cinematic lighting, highly engaging."
+      "narration": "ایسے ہی مزید حیرت انگیز حقائق کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو فالو یا سبسکرائب کریں۔",
+      "imagePrompt": "A futuristic glowing neon subscribe button floating in space with digital learning symbols, 8k"
     }
   ]
 }
