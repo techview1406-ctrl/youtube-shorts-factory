@@ -12,18 +12,36 @@ import requests
 # چینل برینڈنگ اور 100% Gemini سیٹنگز
 # ==========================================
 CHANNEL_NAME = "@eols"
-GEMINI_IMAGEN_MODEL = "imagen-3.0-generate-002"
+GEMINI_IMAGE_MODEL = "gemini-2.5-flash-image"
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
 GEMINI_VOICE = "Puck"  # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
 AUDIO_SPEED = "1.08"   # 1.0 نارمل، 1.08 شارٹس کے لیے بہترین تیز رفتار
 FPS = 30
 
+# ==========================================
+# ملٹی پل API Keys مینیجر (Auto-Rotation)
+# ==========================================
+API_KEYS = []
+CURRENT_KEY_INDEX = 0
 
-def get_api_key():
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key:
+
+def load_api_keys():
+    global API_KEYS
+    raw_keys = os.environ.get("GEMINI_API_KEY", "")
+    API_KEYS = [k.strip() for k in raw_keys.split(",") if k.strip()]
+    if not API_KEYS:
         raise RuntimeError("GEMINI_API_KEY is missing in GitHub Secrets!")
-    return key
+    print(f"Loaded {len(API_KEYS)} Gemini API key(s) for rotation.")
+
+
+def get_current_key():
+    return API_KEYS[CURRENT_KEY_INDEX]
+
+
+def rotate_key():
+    global CURRENT_KEY_INDEX
+    CURRENT_KEY_INDEX = (CURRENT_KEY_INDEX + 1) % len(API_KEYS)
+    print(f"Switched to Gemini API Key #{CURRENT_KEY_INDEX + 1}")
 
 
 def run_cmd(cmd):
@@ -39,59 +57,51 @@ def find_asset(prefix, exts):
 
 
 def generate_image_gemini(prompt, output_path):
-    api_key = get_api_key()
     clean_prompt = (
-        f"{prompt}, vertical 9:16 portrait, photorealistic, "
-        f"cinematic lighting, 8k ultra detailed, dramatic atmosphere, no text"
+        f"Generate a vertical 9:16 portrait image: {prompt}. "
+        f"Photorealistic, cinematic lighting, 8k ultra detailed, dramatic atmosphere, strictly no text or letters."
     )
-
-    # 1. پہلے Gemini ٹرائی کریں (اگر بلنگ آن ہو تو یہی چلے گا)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key={api_key}"
     payload = {
-        "contents": [{"parts": [{"text": f"Generate a vertical 9:16 image: {clean_prompt}"}]}],
+        "contents": [{"parts": [{"text": clean_prompt}]}],
         "generationConfig": {"responseModalities": ["IMAGE"]},
     }
-    try:
-        r = requests.post(url, json=payload, timeout=60)
-        if r.status_code == 200:
-            for part in r.json()["candidates"][0]["content"]["parts"]:
-                if "inlineData" in part:
-                    with open(output_path, "wb") as f:
-                        f.write(base64.b64decode(part["inlineData"]["data"]))
-                    print("Image generated via Gemini 2.5 Flash Image.")
+
+    total_keys = len(API_KEYS)
+    for round_num in range(1, 3):  # زیادہ سے زیادہ 2 بار تمام Keys پر کوشش
+        for _ in range(total_keys):
+            api_key = get_current_key()
+            key_num = CURRENT_KEY_INDEX + 1
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_IMAGE_MODEL}:generateContent?key={api_key}"
+
+            try:
+                r = requests.post(url, json=payload, timeout=90)
+                if r.status_code == 200:
+                    parts = r.json()["candidates"][0]["content"]["parts"]
+                    for part in parts:
+                        if "inlineData" in part:
+                            with open(output_path, "wb") as f:
+                                f.write(base64.b64decode(part["inlineData"]["data"]))
+                            print(f"Gemini Image generated using Key #{key_num}.")
+                            time.sleep(3)
+                            return
+                print(f"Image Key #{key_num} failed ({r.status_code}): {r.text[:160]}")
+                if r.status_code in (429, 403, 400):
+                    rotate_key()
                     time.sleep(2)
-                    return
-        print(f"Gemini Image skipped ({r.status_code}), using Pollinations Flux...")
-    except Exception as e:
-        print(f"Gemini Image error: {e}")
-
-    # 2. فری ہائی کوالٹی متبادل: Pollinations Flux (عین پرامپٹ کے مطابق، کوئی رینڈم فوٹو نہیں)
-    encoded = urllib.parse.quote(clean_prompt[:300])
-    pol_url = f"https://image.pollinations.ai/prompt/{encoded}?width=1080&height=1920&model=flux&nologo=true&seed={int(time.time())}"
-    headers = {"User-Agent": "Mozilla/5.0"}
-
-    for attempt in range(1, 5):
-        try:
-            r = requests.get(pol_url, headers=headers, timeout=90)
-            if r.status_code == 200 and len(r.content) > 10000:
-                with open(output_path, "wb") as f:
-                    f.write(r.content)
-                print(f"Image generated via Pollinations Flux (attempt {attempt}).")
+                    continue
+            except Exception as e:
+                print(f"Image Key #{key_num} error: {e}")
+                rotate_key()
                 time.sleep(3)
-                return
-            print(f"Pollinations attempt {attempt} failed ({r.status_code}).")
-        except Exception as e:
-            print(f"Pollinations attempt {attempt} error: {e}")
-        time.sleep(5)
 
-    raise RuntimeError(f"Image generation failed for prompt: {prompt}")
+        if round_num == 1:
+            print("All keys hit limit for image. Waiting 15s before retry round...")
+            time.sleep(15)
+
+    raise RuntimeError(f"All {total_keys} Gemini API keys failed for image prompt: {prompt}")
 
 
 def generate_audio_gemini(text, output_path, work_dir):
-    api_key = get_api_key()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_TTS_MODEL}:generateContent?key={api_key}"
-
-    # سخت ہدایت تاکہ ہر سین میں لہجہ ایک جیسا رہے اور ٹیکسٹ بالکل نہ بدلے
     tts_instruction = (
         "You are a professional Pakistani Urdu documentary narrator. "
         "Maintain the exact same deep, calm, engaging tone and accent throughout. "
@@ -111,37 +121,53 @@ def generate_audio_gemini(text, output_path, work_dir):
         },
     }
 
-    for attempt in range(1, 4):
-        try:
-            r = requests.post(url, json=payload, timeout=90)
-            if r.status_code == 200:
-                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
-                audio_bytes = base64.b64decode(part["data"])
-                mime = part.get("mimeType", "audio/L16").lower()
+    total_keys = len(API_KEYS)
+    for round_num in range(1, 3):  # زیادہ سے زیادہ 2 بار تمام Keys پر کوشش
+        for _ in range(total_keys):
+            api_key = get_current_key()
+            key_num = CURRENT_KEY_INDEX + 1
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_TTS_MODEL}:generateContent?key={api_key}"
 
-                raw_file = os.path.join(work_dir, f"raw_{os.path.basename(output_path)}")
-                with open(raw_file, "wb") as f:
-                    f.write(audio_bytes)
+            try:
+                r = requests.post(url, json=payload, timeout=90)
+                if r.status_code == 200:
+                    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                    audio_bytes = base64.b64decode(part["data"])
+                    mime = part.get("mimeType", "audio/L16").lower()
 
-                if "l16" in mime or "pcm" in mime:
-                    run_cmd([
-                        "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
-                        "-i", raw_file, "-af", f"atempo={AUDIO_SPEED},loudnorm", output_path
-                    ])
-                else:
-                    run_cmd([
-                        "ffmpeg", "-y", "-i", raw_file, "-af", f"atempo={AUDIO_SPEED},loudnorm", output_path
-                    ])
+                    raw_file = os.path.join(work_dir, f"raw_{os.path.basename(output_path)}")
+                    with open(raw_file, "wb") as f:
+                        f.write(audio_bytes)
 
-                print(f"Gemini TTS generated (attempt {attempt}).")
-                time.sleep(3)  # ریٹ لمٹ سے بچنے کے لیے وقفہ
-                return
-            print(f"Gemini TTS attempt {attempt} failed ({r.status_code}): {r.text[:200]}")
-        except Exception as e:
-            print(f"Gemini TTS attempt {attempt} error: {e}")
-        time.sleep(5 * attempt)
+                    if "l16" in mime or "pcm" in mime:
+                        run_cmd([
+                            "ffmpeg", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1",
+                            "-i", raw_file, "-af", f"atempo={AUDIO_SPEED},loudnorm", output_path
+                        ])
+                    else:
+                        run_cmd([
+                            "ffmpeg", "-y", "-i", raw_file, "-af", f"atempo={AUDIO_SPEED},loudnorm", output_path
+                        ])
 
-    raise RuntimeError(f"Gemini TTS failed after 3 attempts for text: {text}")
+                    print(f"Gemini TTS generated using Key #{key_num}.")
+                    time.sleep(3)
+                    return
+
+                print(f"TTS Key #{key_num} failed ({r.status_code}): {r.text[:160]}")
+                if r.status_code in (429, 403, 400):
+                    rotate_key()
+                    time.sleep(2)
+                    continue
+            except Exception as e:
+                print(f"TTS Key #{key_num} error: {e}")
+                rotate_key()
+                time.sleep(3)
+
+        if round_num == 1:
+            print("All keys hit limit for TTS. Waiting 15s before retry round...")
+            time.sleep(15)
+
+    raise RuntimeError(f"All {total_keys} Gemini API keys failed for TTS text: {text}")
 
 
 def get_duration(media_path):
@@ -193,6 +219,8 @@ def get_motion_filter(scene_idx, total_frames):
 
 
 def main():
+    load_api_keys()
+
     with open("scenes.json", "r", encoding="utf-8") as f:
         scenes = json.load(f).get("scenes", [])
 
@@ -217,7 +245,7 @@ def main():
             srt_path = os.path.join(work_dir, f"scene_{i}.srt")
             clip_path = os.path.join(work_dir, f"scene_{i}.mp4")
 
-            # صرف Gemini سے تصویر اور آواز
+            # 100% صرف Gemini (آٹو Key Rotation کے ساتھ)
             generate_image_gemini(scene["imagePrompt"], img_path)
             generate_audio_gemini(scene["narration"], audio_path, work_dir)
 
@@ -321,7 +349,7 @@ def main():
             "output.mp4"
         ])
 
-        print("100% Gemini Pro output.mp4 created successfully!")
+        print("100% Gemini Multi-Key Pro output.mp4 created successfully!")
 
 
 if __name__ == "__main__":
