@@ -2,36 +2,32 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ جانتے ہیں کہ سمندر میں ایک ایسا ننھا جھینگا ہے جو گولیاں چلاتا ہے؟",
-      "imagePrompt": "Extreme close-up macro photography of a colorful Pistol Shrimp lurking on an ocean coral reef, dramatic deep-sea lighting, photorealistic, 8k."
+      "narration": "کیا آپ جانتے ہیں کہ سمندر میں ایک ننھا سا جھینگا سورج جتنی گرمی پیدا کر سکتا ہے؟",
+      "imagePrompt": "Cinematic macro shot of a vibrant pistol shrimp on ocean coral reef, dramatic depth of field, underwater sunlight beams, 8k resolution, photorealistic"
     },
     {
-      "narration": "اس جانور کا نام پسٹل شرمپ ہے جس کا ایک پنجہ اس کے جسم جتنا بڑا ہوتا ہے۔",
-      "imagePrompt": "Detailed macro side profile of a pistol shrimp displaying its massive, powerful oversized snapper claw, clear tropical water, National Geographic style."
+      "narration": "اس جاندار کو پسٹل شرمپ کہتے ہیں، جس کا پنجا کسی خطرناک بندوق کی طرح فائر کرتا ہے۔",
+      "imagePrompt": "Extreme macro close-up of an armored pistol shrimp claw poised like a loaded weapon, translucent details, bioluminescent underwater ambiance, no text"
     },
     {
-      "narration": "جب یہ پنجہ بند کرتا ہے تو آواز سے تیز رفتار پر ایک خطرناک بلبلہ بنتا ہے۔",
-      "imagePrompt": "High-speed underwater macro capture of a shrimp snapping its claw, generating an expanding sonic shockwave and cavitation bubble, high dynamic range."
+      "narration": "جب یہ پنجا تیزی سے بند کرتا ہے تو پانی میں گولی جیسا تیز ترین بلبلہ نکلتا ہے۔",
+      "imagePrompt": "High-speed underwater macro capture of a cavitation shockwave bubble rapidly expanding from a shrimp claw, dynamic water disturbance"
     },
     {
-      "narration": "اس بلبلے کے اندر کا درجہ حرارت چار ہزار ڈگری سے بھی زیادہ بڑھ جاتا ہے۔",
-      "imagePrompt": "Macro visual of an underwater cavitation bubble glowing with extreme incandescent heat and bright plasma sparks, volumetric lighting."
+      "narration": "بلبلہ پھٹنے سے پیدا ہونے والا درجہ حرارت سورج جتنا، یعنی ہزاروں ڈگری سینٹی گریڈ تک پہنچ جاتا ہے۔",
+      "imagePrompt": "Cinematic depiction of a microscopic underwater bubble collapsing with a blinding golden solar flash and heat flare, scientific documentary quality"
     },
     {
-      "narration": "یعنی یہ درجہ حرارت لمحہ بھر کے لیے سورج کی سطح کے برابر پہنچ جاتا ہے۔",
-      "imagePrompt": "Artistic split visual comparing the glowing heat of a tiny underwater plasma burst with the blazing solar flares of the sun, epic cinematic contrast."
+      "narration": "دھماکے کی خوفناک آواز اور لہریں چھوٹی مچھلیوں اور شکار کو فوری طور پر بے ہوش کر دیتی ہیں۔",
+      "imagePrompt": "Underwater cinematic shot of a stunning shockwave knocking back a small ocean fish near the sea floor, dynamic marine action scene"
     },
     {
-      "narration": "اس زبردست صوتی لہر سے شکار فوری بے ہوش یا وہیں پر ہلاک ہو جاتا ہے۔",
-      "imagePrompt": "Underwater dynamic action shot of a small crab being knocked back by a visible sonic pressure wave from a shrimp claw, floating ocean particles."
+      "narration": "سمندر کی گہرائی میں ان کا شور سپرسانک جیٹ طیارے کے انجن سے بھی کہیں زیادہ بلند ہوتا ہے۔",
+      "imagePrompt": "Vast dark blue deep ocean trench with visible soundwave ripples pulsating across coral formations, cinematic moody lighting"
     },
     {
-      "narration": "سمندر کے ایسے سنسنی خیز اور نایاب راز جاننے کے لیے سبسکرائب کیجیے۔",
-      "imagePrompt": "Breathtaking wide-angle panoramic view of vibrant coral reef life, colorful exotic marine creatures swimming under shimmering rays of sunlight."
-    },
-    {
-      "narration": "ہمارے معلوماتی یوٹیوب چینل ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو۔",
-      "imagePrompt": "Futuristic underwater documentary studio environment with interactive holographic screens displaying marine wildlife, clean modern digital aesthetic."
+      "narration": "ایسی حیرت انگیز معلومات کے لیے ہمارے چینل ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
+      "imagePrompt": "Vibrant and colorful underwater ecosystem teeming with diverse marine life and brilliant corals, majestic natural lighting, 8k ultra realism"
     }
   ]
 }
