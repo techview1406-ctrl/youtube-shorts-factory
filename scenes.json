@@ -2,32 +2,36 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ جانتے ہیں کہ سمندر میں ایک ایسا ننھا جھینگا ہے جس کے پاس قدرتی پستول موجود ہے؟",
-      "imagePrompt": "A colorful pistol shrimp resting on coral seabed underwater, highlighting its disproportionately large, powerful snapping claw, cinematic lighting, ultra-realistic nature documentary photograph."
+      "narration": "کیا آپ جانتے ہیں کہ سمندر میں ایک ایسا ننھا جھینگا ہے جو گولیاں چلاتا ہے؟",
+      "imagePrompt": "Extreme close-up macro photography of a colorful Pistol Shrimp lurking on an ocean coral reef, dramatic deep-sea lighting, photorealistic, 8k."
     },
     {
-      "narration": "اس کا نام ہے پستول شرمپ، جو اپنے پنجے کو اتنی تیز رفتاری سے بند کرتا ہے کہ بلبلہ بنتا ہے۔",
-      "imagePrompt": "Macro slow-motion shot of a pistol shrimp violently snapping its large claw shut, micro cavitation bubble forming at the tip, dynamic water movement, high speed photography."
+      "narration": "اس جانور کا نام پسٹل شرمپ ہے جس کا ایک پنجہ اس کے جسم جتنا بڑا ہوتا ہے۔",
+      "imagePrompt": "Detailed macro side profile of a pistol shrimp displaying its massive, powerful oversized snapper claw, clear tropical water, National Geographic style."
     },
     {
-      "narration": "اس بلبلے کا درجہ حرارت سورج کی سطح جتنا یعنی تقریباً سینتالیس سو ڈگری تک پہنچ جاتا ہے!",
-      "imagePrompt": "Microscopic shot of an underwater cavitation bubble collapsing with a brilliant flash of glowing plasma light and thermal energy, intense heat visual effect, cinematic science render."
+      "narration": "جب یہ پنجہ بند کرتا ہے تو آواز سے تیز رفتار پر ایک خطرناک بلبلہ بنتا ہے۔",
+      "imagePrompt": "High-speed underwater macro capture of a shrimp snapping its claw, generating an expanding sonic shockwave and cavitation bubble, high dynamic range."
     },
     {
-      "narration": "یہ جھٹکا اور دھماکہ اتنی شدید آواز پیدا کرتا ہے کہ سمندری مخلوقات بھی لرز اٹھتی ہیں۔",
-      "imagePrompt": "Underwater shockwave radiating outward from shrimp claw through deep ocean water, ripples disturbing small marine fish and glowing sand particles, dramatic cinematic composition."
+      "narration": "اس بلبلے کے اندر کا درجہ حرارت چار ہزار ڈگری سے بھی زیادہ بڑھ جاتا ہے۔",
+      "imagePrompt": "Macro visual of an underwater cavitation bubble glowing with extreme incandescent heat and bright plasma sparks, volumetric lighting."
     },
     {
-      "narration": "یہ طاقتور صوتی لہر چھوٹی مچھلیوں اور شکار کو ایک سیکنڈ میں بے ہوش کر دیتی ہے۔",
-      "imagePrompt": "A small crab getting instantly stunned by an underwater acoustic shockwave emitted from pistol shrimp, hyper-detailed marine biology documentary frame."
+      "narration": "یعنی یہ درجہ حرارت لمحہ بھر کے لیے سورج کی سطح کے برابر پہنچ جاتا ہے۔",
+      "imagePrompt": "Artistic split visual comparing the glowing heat of a tiny underwater plasma burst with the blazing solar flares of the sun, epic cinematic contrast."
     },
     {
-      "narration": "سائنسدان آج بھی اس کے ننھے سے پنجے کی ناقابل یقین طاقت پر سخت حیران ہیں۔",
-      "imagePrompt": "Laboratory setting with futuristic microscope screens analyzing the physical structure of pistol shrimp claw with colorful holographic wave graphics, highly detailed cinematic render."
+      "narration": "اس زبردست صوتی لہر سے شکار فوری بے ہوش یا وہیں پر ہلاک ہو جاتا ہے۔",
+      "imagePrompt": "Underwater dynamic action shot of a small crab being knocked back by a visible sonic pressure wave from a shrimp claw, floating ocean particles."
     },
     {
-      "narration": "مزید شاندار معلومات کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں!",
-      "imagePrompt": "Magnificent vibrant underwater coral reef ecosystem filled with exotic sea creatures and crystal blue water with sunrays penetrating deep, cinematic national geographic aesthetic."
+      "narration": "سمندر کے ایسے سنسنی خیز اور نایاب راز جاننے کے لیے سبسکرائب کیجیے۔",
+      "imagePrompt": "Breathtaking wide-angle panoramic view of vibrant coral reef life, colorful exotic marine creatures swimming under shimmering rays of sunlight."
+    },
+    {
+      "narration": "ہمارے معلوماتی یوٹیوب چینل ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو۔",
+      "imagePrompt": "Futuristic underwater documentary studio environment with interactive holographic screens displaying marine wildlife, clean modern digital aesthetic."
     }
   ]
 }
