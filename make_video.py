@@ -92,15 +92,9 @@ def generate_image_flux(prompt, output_path, scene_idx):
 
 
 def generate_audio_gemini(text, output_path, work_dir):
-    tts_instruction = (
-        "You are a professional Pakistani Urdu documentary narrator. "
-        "Maintain the exact same deep, calm, engaging tone and accent throughout. "
-        "Read ONLY the exact text below verbatim without adding, skipping, or changing a single word:\n\n"
-        f"{text}"
-    )
-
+    # صرف اصل اردو ٹیکسٹ بھیجیں تاکہ کوئی فالتو انسٹرکشن نہ پڑھی جائے
     payload = {
-        "contents": [{"parts": [{"text": tts_instruction}]}],
+        "contents": [{"parts": [{"text": text.strip()}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {
