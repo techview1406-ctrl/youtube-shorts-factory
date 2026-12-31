@@ -2,52 +2,52 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ جانتے ہیں کہ کوے انسانوں کے چہرے زندگی بھر نہیں بھولتے؟",
-      "imagePrompt": "A hyper-realistic cinematic shot of a glossy black crow looking directly into the camera with an intelligent gaze, blurred urban background, dramatic lighting, 8k"
+      "narration": "کیا آپ جانتے ہیں سمندر کا یہ پیارا جانور سوتے ہوئے ہاتھ کیوں پکڑتا ہے؟",
+      "imagePrompt": "Photorealistic cinematic closeup of two cute sea otters holding paws while floating on turquoise ocean waves, sunny day, high detail."
     },
     {
-      "narration": "اگر آپ نے کسی کوے کو تنگ کیا، تو اس کا پورا خاندان بدلہ لے سکتا ہے۔",
-      "imagePrompt": "Cinematic shot of multiple crows perched menacingly on a dead tree branch during dusk, misty atmosphere, highly detailed feathers, photorealistic"
+      "narration": "اس معصوم سمندری جانور کی یہ عجیب عادت دنیا بھر میں بہت مشہور ہے۔",
+      "imagePrompt": "A single adorable sea otter looking directly at the camera while floating on its back in calm blue water, cinematic lighting."
     },
     {
-      "narration": "یہ ذہین پرندے نہ صرف اوزار بنانا جانتے ہیں، بلکہ شکار کا ہنر بھی سیکھتے ہیں۔",
-      "imagePrompt": "Macro shot of a clever crow holding a small wooden stick in its beak to extract insects from a tree bark, realistic wildlife photography"
+      "narration": "سمندری بلاؤ یعنی سی اوٹر پانی کی تیز لہروں میں بہہ جانے سے ڈرتے ہیں۔",
+      "imagePrompt": "A group of sea otters floating together in a dense cluster amidst gentle ocean ripples, photorealistic, wide shot."
     },
     {
-      "narration": "یہ اپنے مردہ ساتھیوں کا ماتم کرتے ہیں اور ان کے پاس جمع ہوکر شور مچاتے ہیں۔",
-      "imagePrompt": "Cinematic wide shot of several crows gathered on the ground around another crow in a forest, emotional wildlife scene, dramatic shadows, 8k"
+      "narration": "اس خطرناک خطرے سے بچنے کے لیے یہ سب آپس میں ہاتھ پکڑ لیتے۔",
+      "imagePrompt": "Close up macro shot of two sea otter paws tightly gripping each other underwater, crystal clear blue water, dramatic lighting."
     },
     {
-      "narration": "سائنسدانوں کا ماننا ہے کہ ایک کوے کا دماغ بہت پیچیدہ سوچ رکھتا ہے۔",
-      "imagePrompt": "A glowing holographic brain overlaying a realistic close-up of a crow head, futuristic science concept, dark moody background, photorealistic"
+      "narration": "یہ پانی کی سطح پر پیٹھ کے بل لیٹ کر نہایت سکون سے سوتے ہیں۔",
+      "imagePrompt": "A peaceful sea otter sleeping flat on its back on calm ocean water with its eyes closed, golden hour sunlight, photorealistic."
     },
     {
-      "narration": "ان کے بولنے کا انداز ایک باقاعدہ زبان کی طرح ہوتا ہے جو میلوں دور تک جاتی ہے۔",
-      "imagePrompt": "A crow opening its beak wide while cawing loudly on a rooftop at sunrise, sound waves visual effect subtly blended in the air, cinematic"
+      "narration": "ان کے ہاتھ ایک دوسرے سے اس مضبوطی سے جڑے ہوتے ہیں کہ الگ نہیں ہوتے۔",
+      "imagePrompt": "Multiple sea otters floating in a line, holding hands tightly to form a raft against ocean currents, cinematic 8k."
     },
     {
-      "narration": "جب یہ کسی شکاری کو دیکھتے ہیں تو فورا اپنے ساتھیوں کو خبردار کرتے ہیں۔",
-      "imagePrompt": "An alert crow flying fast over a dense green forest, wings spread wide, sharp focus on the bird, bright daylight, 8k resolution"
+      "narration": "ماں ہمیشہ اپنے چھوٹے بچے کا ہاتھ پکڑ کر پانی میں سوتی ہے۔",
+      "imagePrompt": "A mother sea otter sleeping while gently holding her tiny fluffy pup on her chest in sparkling blue water, heartwarming."
     },
     {
-      "narration": "شہروں میں یہ چالاک پرندے ٹریفک سگنل کا استعمال کرنا بھی جانتے ہیں۔",
-      "imagePrompt": "Cinematic shot of a crow standing on a concrete city street near a red traffic light, blurred cars in the background, realistic lighting"
+      "narration": "ایسا اس لیے کیا جاتا ہے تاکہ بچہ لہروں کے ساتھ بہہ کر دور نہ ہو۔",
+      "imagePrompt": "A baby sea otter resting safely on its mother's stomach while floating, highly detailed fur, natural sunlight, cinematic."
     },
     {
-      "narration": "لال بتی ہونے پر وہ سڑک پر اخروٹ رکھ دیتے ہیں تاکہ گاڑیاں انہیں کچل دیں۔",
-      "imagePrompt": "Close-up of a crow dropping a hard walnut shell on an asphalt road right before a car tire passes, highly detailed, photorealistic"
+      "narration": "حیرت انگیز بات یہ ہے کہ یہ خطرے کے وقت ایک خاص تکنیک استعمال کرتے ہیں۔",
+      "imagePrompt": "A startled sea otter diving quickly underwater, creating ripples and bubbles in the clear ocean, dynamic action shot."
     },
     {
-      "narration": "گاڑیاں گزرنے کے بعد یہ آرام سے سڑک پر آکر ٹوٹا ہوا اخروٹ کھا لیتے ہیں۔",
-      "imagePrompt": "A clever crow picking up pieces of a cracked walnut from a clean city street, morning light, sharp focus, cinematic nature shot"
+      "narration": "یہ اپنے بچوں اور خود کو بچانے کے لیے سمندری گھاس میں لپیٹ دیتے ہیں۔",
+      "imagePrompt": "A sea otter wrapped securely in thick green giant kelp seaweed underwater to anchor itself safely, photorealistic."
     },
     {
-      "narration": "کیا آپ کو اس حیرت انگیز پرندے کی ذہانت کے بارے میں پہلے پتہ تھا؟",
-      "imagePrompt": "A curious crow tilting its head sideways, looking straight into the lens, soft bokeh background, warm golden hour lighting, 8k"
+      "narration": "قدرت کا یہ انمول نظام اور محبت بھری یہ عادت واقعی حیران کن ہے۔",
+      "imagePrompt": "An adorable sea otter smiling playfully while floating on water, beautiful sunset reflection, cinematic wildlife photography."
     },
     {
-      "narration": "ہمیں کمنٹ میں بتائیں اور ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
-      "imagePrompt": "A glowing subscribe button and YouTube logo floating near a majestic flying crow in a magical fantasy sky, cinematic 3D render, vibrant colors"
+      "narration": "مزید ایسے دلچسپ حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
+      "imagePrompt": "A majestic sea otter looking curiously towards the camera in crystal clear ocean waters, vibrant colors, cinematic finish."
     }
   ]
 }
