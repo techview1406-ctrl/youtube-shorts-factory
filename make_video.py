@@ -6,20 +6,20 @@ import shutil
 import subprocess
 import tempfile
 import time
+import urllib.parse
 import requests
 
 # ==========================================
-# چینل برینڈنگ اور 100% Gemini سیٹنگز
+# چینل برینڈنگ اور سیٹنگز
 # ==========================================
 CHANNEL_NAME = "@eols"
-GEMINI_IMAGE_MODEL = "gemini-2.5-flash-image"
 GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
 GEMINI_VOICE = "Puck"  # دیگر آوازیں: Charon, Kore, Fenrir, Aoede
 AUDIO_SPEED = "1.08"   # 1.0 نارمل، 1.08 شارٹس کے لیے بہترین تیز رفتار
 FPS = 30
 
 # ==========================================
-# ملٹی پل API Keys مینیجر (Auto-Rotation)
+# ملٹی پل Gemini API Keys مینیجر (Auto-Rotation)
 # ==========================================
 API_KEYS = []
 CURRENT_KEY_INDEX = 0
@@ -31,7 +31,7 @@ def load_api_keys():
     API_KEYS = [k.strip() for k in raw_keys.split(",") if k.strip()]
     if not API_KEYS:
         raise RuntimeError("GEMINI_API_KEY is missing in GitHub Secrets!")
-    print(f"Loaded {len(API_KEYS)} Gemini API key(s) for rotation.")
+    print(f"Loaded {len(API_KEYS)} Gemini API key(s) for TTS rotation.")
 
 
 def get_current_key():
@@ -56,49 +56,34 @@ def find_asset(prefix, exts):
     return None
 
 
-def generate_image_gemini(prompt, output_path):
+def generate_image_flux(prompt, output_path, scene_idx):
     clean_prompt = (
-        f"Generate a vertical 9:16 portrait image: {prompt}. "
-        f"Photorealistic, cinematic lighting, 8k ultra detailed, dramatic atmosphere, strictly no text or letters."
+        f"{prompt}, vertical 9:16 portrait, photorealistic, "
+        f"cinematic lighting, 8k ultra detailed, dramatic atmosphere, no text"
     )
-    payload = {
-        "contents": [{"parts": [{"text": clean_prompt}]}],
-        "generationConfig": {"responseModalities": ["IMAGE"]},
-    }
+    encoded = urllib.parse.quote(clean_prompt[:350])
+    headers = {"User-Agent": "Mozilla/5.0"}
 
-    total_keys = len(API_KEYS)
-    for round_num in range(1, 3):  # زیادہ سے زیادہ 2 بار تمام Keys پر کوشش
-        for _ in range(total_keys):
-            api_key = get_current_key()
-            key_num = CURRENT_KEY_INDEX + 1
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_IMAGE_MODEL}:generateContent?key={api_key}"
-
-            try:
-                r = requests.post(url, json=payload, timeout=90)
-                if r.status_code == 200:
-                    parts = r.json()["candidates"][0]["content"]["parts"]
-                    for part in parts:
-                        if "inlineData" in part:
-                            with open(output_path, "wb") as f:
-                                f.write(base64.b64decode(part["inlineData"]["data"]))
-                            print(f"Gemini Image generated using Key #{key_num}.")
-                            time.sleep(3)
-                            return
-                print(f"Image Key #{key_num} failed ({r.status_code}): {r.text[:160]}")
-                if r.status_code in (429, 403, 400):
-                    rotate_key()
-                    time.sleep(2)
-                    continue
-            except Exception as e:
-                print(f"Image Key #{key_num} error: {e}")
-                rotate_key()
+    for attempt in range(1, 5):
+        seed = int(time.time()) + (scene_idx * 100) + attempt
+        url = (
+            f"https://image.pollinations.ai/prompt/{encoded}"
+            f"?width=1080&height=1920&model=flux&nologo=true&seed={seed}"
+        )
+        try:
+            r = requests.get(url, headers=headers, timeout=90)
+            if r.status_code == 200 and len(r.content) > 10000:
+                with open(output_path, "wb") as f:
+                    f.write(r.content)
+                print(f"Flux image generated for Scene {scene_idx + 1} (attempt {attempt}).")
                 time.sleep(3)
+                return
+            print(f"Flux attempt {attempt} failed ({r.status_code}).")
+        except Exception as e:
+            print(f"Flux attempt {attempt} error: {e}")
+        time.sleep(5)
 
-        if round_num == 1:
-            print("All keys hit limit for image. Waiting 15s before retry round...")
-            time.sleep(15)
-
-    raise RuntimeError(f"All {total_keys} Gemini API keys failed for image prompt: {prompt}")
+    raise RuntimeError(f"Flux image generation failed after 4 attempts for prompt: {prompt}")
 
 
 def generate_audio_gemini(text, output_path, work_dir):
@@ -122,7 +107,7 @@ def generate_audio_gemini(text, output_path, work_dir):
     }
 
     total_keys = len(API_KEYS)
-    for round_num in range(1, 3):  # زیادہ سے زیادہ 2 بار تمام Keys پر کوشش
+    for round_num in range(1, 3):
         for _ in range(total_keys):
             api_key = get_current_key()
             key_num = CURRENT_KEY_INDEX + 1
@@ -245,8 +230,8 @@ def main():
             srt_path = os.path.join(work_dir, f"scene_{i}.srt")
             clip_path = os.path.join(work_dir, f"scene_{i}.mp4")
 
-            # 100% صرف Gemini (آٹو Key Rotation کے ساتھ)
-            generate_image_gemini(scene["imagePrompt"], img_path)
+            # تصویر Flux سے اور آواز 100% Gemini TTS سے
+            generate_image_flux(scene["imagePrompt"], img_path, i)
             generate_audio_gemini(scene["narration"], audio_path, work_dir)
 
             speech_dur = get_duration(audio_path)
@@ -349,7 +334,7 @@ def main():
             "output.mp4"
         ])
 
-        print("100% Gemini Multi-Key Pro output.mp4 created successfully!")
+        print("Flux + Gemini TTS Pro output.mp4 created successfully!")
 
 
 if __name__ == "__main__":
