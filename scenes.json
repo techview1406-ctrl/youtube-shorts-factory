@@ -2,48 +2,52 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ جانتے ہیں کہ دنیا میں ایک ایسا جانور موجود ہے جو کبھی نہیں مرتا؟",
-      "imagePrompt": "A mysterious glowing creature glowing in the dark deep ocean, photorealistic, cinematic lighting, 8k."
+      "narration": "کیا آپ جانتے ہیں کہ بلیوں کی آنکھیں اندھیرے میں کیوں چمکتی ہیں اور ان کا راز کیا ہے؟",
+      "imagePrompt": "Cinematic close-up of a cute cat face with glowing green eyes in a dark room, photorealistic, 8k."
     },
     {
-      "narration": "جی ہاں، امرت کی تلاش میں انسان تو ناکام رہا لیکن قدرت کا ایک انوکھا راز ہے۔",
-      "imagePrompt": "An ancient glowing map at the bottom of the ocean floor, cinematic, detailed, photorealistic."
+      "narration": "آج ہم بلیوں کے ایسے راز کھولیں گے جو آپ کے ہوش اڑا کر رکھ دیں گے۔",
+      "imagePrompt": "A mysterious cat looking directly into the camera with curiosity, cinematic lighting, ultra-detailed fur."
     },
     {
-      "narration": "سمندر کی گہرائیوں میں چھپی یہ چھوٹی سی جیلی فش موت کو بھی دھوکہ دے دیتی ہے۔",
-      "imagePrompt": "A tiny translucent jellyfish swimming gracefully in deep blue water, highly detailed, cinematic."
+      "narration": "سائنسدانوں کا ماننا ہے کہ بلیاں دراصل ہمیں کنٹرول کرنے کے لیے ہی ہمارے گھروں میں رہتی ہیں۔",
+      "imagePrompt": "A smart cat sitting regally on a velvet sofa like a tiny boss, photorealistic, cozy living room background."
     },
     {
-      "narration": "ٹورٹوپس مورس نامی یہ جاندار جب بھی بڑھاپے یا بیماری کا شکار ہوتا ہے...",
-      "imagePrompt": "A close-up shot of a unique glowing jellyfish with complex inner patterns, photorealistic."
+      "narration": "بلی کی آنکھیں اندھیرے میں انسانوں کے مقابلے میں چھ گنا زیادہ بہتر دیکھنے کی صلاحیت رکھتی ہیں۔",
+      "imagePrompt": "Night vision perspective of a cat walking stealthily in a dimly lit corridor, cinematic atmosphere."
     },
     {
-      "narration": "...تو یہ موت کا انتظار کرنے کے بجائے الٹا سفر شروع کر دیتا ہے۔",
-      "imagePrompt": "A surreal visual of a glowing jellyfish reversing its movement with digital particles around it, cinematic."
+      "narration": "جب ایک بلی آپ کو دیکھ کر پلکیں جھپکاتی ہے، تو یہ دراصل اس کی محبت کا انوکھا اظہار ہوتا ہے۔",
+      "imagePrompt": "A close-up of a cat slowly blinking its eyes lovingly, soft warm sunlight, highly detailed fur."
     },
     {
-      "narration": "اس کے بالغ خلیات دوبارہ سے بچوں جیسے ابتدائی خلیات میں تبدیل ہو جاتے ہیں۔",
-      "imagePrompt": "Microscopic view of glowing biological cells transforming and dividing, 3D render, photorealistic."
+      "narration": "کیا آپ نے کبھی غور کیا ہے کہ بلیاں ہمیشہ ہوا میں قلابازی کھا کر اپنے پیروں پر ہی کیوں گرتی ہیں؟",
+      "imagePrompt": "A dramatic shot of a cat mid-air twisting gracefully to land on its feet, high speed photography."
     },
     {
-      "narration": "یہ حیرت انگیز عمل اسے فزیکل ڈیتھ یعنی طبعی موت سے ہمیشہ کے لیے محفوظ رکھتا ہے۔",
-      "imagePrompt": "A glowing jellyfish transforming into a tiny polyp on a rock underwater, cinematic lighting."
+      "narration": "اس معجزے کے پیچھے ان کی انتہائی لچکدار ریڑھ کی ہڈی اور کان کا بہترین اندرونی توازن ہوتا ہے۔",
+      "imagePrompt": "An X-ray style artistic graphic blending into a real cat showing flexible spine, cinematic and scientific."
     },
     {
-      "narration": "اس کا مطلب ہے کہ یہ جاندار حیاتیاتی طور پر ہمیشہ زندہ رہنے کی صلاحیت رکھتا ہے۔",
-      "imagePrompt": "Multiple glowing immortal jellyfish floating upwards in a sunlit ocean current, 8k."
+      "narration": "حالانکہ گھریلو بلیاں پانی سے سخت نفرت کرتی ہیں، مگر ان کے جنگی آبا و اجداد بہترین تیرداز ہوتے ہیں۔",
+      "imagePrompt": "A majestic tiger swimming gracefully in crystal clear jungle water, cinematic wildlife photography."
     },
     {
-      "narration": "سائنس دان آج بھی اس انہونی اور پراسرار صلاحیت پر گہری تحقیق کر رہے ہیں۔",
-      "imagePrompt": "A modern underwater research lab illuminated with blue lights, cinematic, photorealistic."
+      "narration": "ایک عام گھریلو بلی اپنی زندگی کا تقریبا ستر فیصد حصہ صرف سونے میں ہی گزار دیتی ہے۔",
+      "imagePrompt": "A cute fluffy cat sleeping peacefully curled up in a sunny spot on a cozy bed, photorealistic."
     },
     {
-      "narration": "قدرت کے یہ راز انسان کو ہمیشہ سے حیران کرتے آئے ہیں اور عقل دنگ رہ جاتی ہے۔",
-      "imagePrompt": "A wide angle shot of a bioluminescent ocean glowing brightly at night, majestic, photorealistic."
+      "narration": "دلچسپ بات یہ ہے کہ بالغ بلیاں آپس میں بات کرنے کے لیے کبھی میاؤں کی آواز استعمال نہیں کرتیں۔",
+      "imagePrompt": "Two adult cats sitting together silently in a peaceful garden, cinematic natural lighting."
     },
     {
-      "narration": "مزید ایسے دلچسپ حقائق کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
-      "imagePrompt": "A sleek modern educational logo glowing in a futuristic library, cinematic, 8k."
+      "narration": "وہ صرف انسانوں کی توجہ حاصل کرنے اور ان سے بات کرنے کے لیے ہی میاؤں بولتی ہیں۔",
+      "imagePrompt": "A cute kitten looking up and meowing at the camera, close-up, sharp focus, 8k resolution."
+    },
+    {
+      "narration": "ایسے ہی مزید حیرت انگیز حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو فالو کریں۔",
+      "imagePrompt": "A professional vibrant wildlife educational channel logo style graphic, modern and clean, no text."
     }
   ]
 }
