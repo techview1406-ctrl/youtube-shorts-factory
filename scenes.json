@@ -2,52 +2,48 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ جانتے ہیں سمندر کا یہ پیارا جانور سوتے ہوئے ہاتھ کیوں پکڑتا ہے؟",
-      "imagePrompt": "Photorealistic cinematic closeup of two cute sea otters holding paws while floating on turquoise ocean waves, sunny day, high detail."
+      "narration": "کیا آپ جانتے ہیں کہ زمین پر ایک ایسا بھی جانور موجود ہے جو کسی بھی حالت میں نہیں مرتا؟",
+      "imagePrompt": "Extreme close-up cinematic photorealistic image of a tiny microscopic water bear tardigrade glowing under a microscope, dark mysterious background, no text."
     },
     {
-      "narration": "اس معصوم سمندری جانور کی یہ عجیب عادت دنیا بھر میں بہت مشہور ہے۔",
-      "imagePrompt": "A single adorable sea otter looking directly at the camera while floating on its back in calm blue water, cinematic lighting."
+      "narration": "یہ خوردبینی جاندار جسے ٹارڈیگریڈ یا واٹر بیئر کہتے ہیں، اتنا طاقتور ہے کہ اسے مارنا ناممکن ہے۔",
+      "imagePrompt": "Photorealistic macro shot of a cute tardigrade walking on a green leaf, dramatic side lighting, cinematic depth of field, no text."
     },
     {
-      "narration": "سمندری بلاؤ یعنی سی اوٹر پانی کی تیز لہروں میں بہہ جانے سے ڈرتے ہیں۔",
-      "imagePrompt": "A group of sea otters floating together in a dense cluster amidst gentle ocean ripples, photorealistic, wide shot."
+      "narration": "یہ ابلتے ہوئے پانی میں بھی زندہ رہ سکتا ہے۔",
+      "imagePrompt": "Cinematic macro photography of a tardigrade surviving inside boiling bubbling water, realistic thermal steam effect, no text."
     },
     {
-      "narration": "اس خطرناک خطرے سے بچنے کے لیے یہ سب آپس میں ہاتھ پکڑ لیتے۔",
-      "imagePrompt": "Close up macro shot of two sea otter paws tightly gripping each other underwater, crystal clear blue water, dramatic lighting."
+      "narration": "یہ یہاں تک کہ زیرِ صفر درجے حرارت میں بھی برف بن کر سو جاتا ہے۔",
+      "imagePrompt": "Photorealistic image of a microscopic tardigrade trapped inside a glowing block of crystal clear blue glacial ice, no text."
     },
     {
-      "narration": "یہ پانی کی سطح پر پیٹھ کے بل لیٹ کر نہایت سکون سے سوتے ہیں۔",
-      "imagePrompt": "A peaceful sea otter sleeping flat on its back on calm ocean water with its eyes closed, golden hour sunlight, photorealistic."
+      "narration": "جب حالات ٹھیک ہوتے ہیں تو یہ دوبارہ زندہ ہو جاتا ہے۔",
+      "imagePrompt": "Macro shot of a tardigrade waking up and moving its legs inside thawing ice crystals, cinematic lighting, no text."
     },
     {
-      "narration": "ان کے ہاتھ ایک دوسرے سے اس مضبوطی سے جڑے ہوتے ہیں کہ الگ نہیں ہوتے۔",
-      "imagePrompt": "Multiple sea otters floating in a line, holding hands tightly to form a raft against ocean currents, cinematic 8k."
+      "narration": "سائنسی تحقیق کے مطابق اسے خلاء کے شدید ویکیوم میں بھی رکھا گیا۔",
+      "imagePrompt": "Cinematic dramatic shot of a microscopic tardigrade floating in the dark cold vacuum of outer space with planet Earth in the background, no text."
     },
     {
-      "narration": "ماں ہمیشہ اپنے چھوٹے بچے کا ہاتھ پکڑ کر پانی میں سوتی ہے۔",
-      "imagePrompt": "A mother sea otter sleeping while gently holding her tiny fluffy pup on her chest in sparkling blue water, heartwarming."
+      "narration": "اور یہ خلاء کی خطرناک شعاعوں کا مقابلہ کرتے ہوئے زندہ بچ گیا۔",
+      "imagePrompt": "Photorealistic shot of cosmic radiation rays hitting a tiny glowing tardigrade in deep space, sci-fi cinematic style, no text."
     },
     {
-      "narration": "ایسا اس لیے کیا جاتا ہے تاکہ بچہ لہروں کے ساتھ بہہ کر دور نہ ہو۔",
-      "imagePrompt": "A baby sea otter resting safely on its mother's stomach while floating, highly detailed fur, natural sunlight, cinematic."
+      "narration": "اس کے پاس ایسے انوکھے پروٹینز ہیں جو اس کے ڈی این اے کو تباہ ہونے سے بچاتے ہیں۔",
+      "imagePrompt": "Macro cinematic view of golden protective biological shields forming around a tardigrade's DNA strand, scientific visualization, no text."
     },
     {
-      "narration": "حیرت انگیز بات یہ ہے کہ یہ خطرے کے وقت ایک خاص تکنیک استعمال کرتے ہیں۔",
-      "imagePrompt": "A startled sea otter diving quickly underwater, creating ripples and bubbles in the clear ocean, dynamic action shot."
+      "narration": "یہ زمین کے سب سے زیادہ شدید دباؤ اور تابکاری کو بھی ہنس کر برداشت کر سکتا ہے۔",
+      "imagePrompt": "Photorealistic image of a tardigrade surviving deep underwater under extreme oceanic pressure, dark abyss lighting, no text."
     },
     {
-      "narration": "یہ اپنے بچوں اور خود کو بچانے کے لیے سمندری گھاس میں لپیٹ دیتے ہیں۔",
-      "imagePrompt": "A sea otter wrapped securely in thick green giant kelp seaweed underwater to anchor itself safely, photorealistic."
+      "narration": "کیا یہ جانور واقعی زمین کا ہے یا کسی دوسرے پراسرار سیارے سے آیا ہے؟",
+      "imagePrompt": "Cinematic mysterious image of a glowing tardigrade on a dark alien planet with twin moons in the sky, no text."
     },
     {
-      "narration": "قدرت کا یہ انمول نظام اور محبت بھری یہ عادت واقعی حیران کن ہے۔",
-      "imagePrompt": "An adorable sea otter smiling playfully while floating on water, beautiful sunset reflection, cinematic wildlife photography."
-    },
-    {
-      "narration": "مزید ایسے دلچسپ حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
-      "imagePrompt": "A majestic sea otter looking curiously towards the camera in crystal clear ocean waters, vibrant colors, cinematic finish."
+      "narration": "ایسے ہی مزید حیرت انگیز حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
+      "imagePrompt": "Bright welcoming cinematic educational graphic style background with glowing science symbols and a subscribe animation prompt, no text."
     }
   ]
 }
