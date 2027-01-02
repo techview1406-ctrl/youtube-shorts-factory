@@ -2,48 +2,56 @@
   "voice": "ur-PK-AsadNeural",
   "scenes": [
     {
-      "narration": "کیا آپ نے کبھی ایسے کیڑے کے بارے میں سنا ہے جو زندہ چیونٹیوں کو زومبی بنا دیتا ہے؟",
-      "imagePrompt": "A dramatic macro cinematic shot of a forest floor with creepy lighting, focusing on a confused ant"
+      "narration": "کیا آپ جانتے ہیں کہ دنیا میں ایک ایسا کیڑا بھی موجود ہے جو شکار کرتا ہے؟",
+      "imagePrompt": "Macro cinematic shot of a terrifying assassin bug hiding on a green leaf, dramatic shadows, 8k resolution"
     },
     {
-      "narration": "جنگلوں کی گہرائی میں ایک ایسا خوفناک طفیلیا یعنی پیراسٹ چھپا بیٹھا ہے جو سب کو حیران کر دے۔",
-      "imagePrompt": "A dark, mysterious tropical rainforest with cinematic lighting and a creeping fungus on a tree branch"
+      "narration": "جو اپنے شکار کو مار کر اس کی لاش کو اپنے جسم پر لاہ لیتا ہے؟",
+      "imagePrompt": "Close up of an assassin bug grabbing an ant with its sharp stinger, highly detailed, photorealistic"
     },
     {
-      "narration": "یہ چھوٹا سا خطرناک فنگس چپکے سے عام چیونٹی کے جسم کے اندر داخل ہو جاتا ہے۔",
-      "imagePrompt": "A microscopic 3D render of a fungal spore attaching to the exterior shell of an ant"
+      "narration": "جی ہاں، اس قاتل کیڑے کو اسیسن بگ کہتے ہیں جو خطرناک زہر رکھتا ہے۔",
+      "imagePrompt": "Assassin bug injecting venom into a captured insect, dramatic natural lighting, macro photography"
     },
     {
-      "narration": "اس کے بعد یہ فنگس آہستہ آہستہ چیونٹی کے پورے اعصابی نظام پر مکمل قبضہ کر لیتا ہے۔",
-      "imagePrompt": "An X-ray style macro view of an ant glowing with a network of fungus inside its body"
+      "narration": "جو اپنے شکار کا جسم زہر سے گلانے کے بعد اس کا رس چوس لیتا ہے۔",
+      "imagePrompt": "Close up of the bug feeding on its prey, shallow depth of field, cinematic nature documentary style"
     },
     {
-      "narration": "متاثرہ چیونٹی اب اپنی مرضی سے نہیں بلکہ اس زہریلے فنگس کے حکم پر چلتی ہے۔",
-      "imagePrompt": "A photorealistic close-up of a zombie ant with glassy, blank eyes wandering alone on a branch"
+      "narration": "جب شکار مر جاتا ہے تو یہ ظالم کیڑا اس کا خالی خول سنبھال لیتا ہے۔",
+      "imagePrompt": "An assassin bug holding a dead insect carcass in its claws, dark eerie forest background"
     },
     {
-      "narration": "یہ زومبی چیونٹی اپنے گھر کو چھوڑ کر اندھیرے اور اونچے پتے کی طرف لمبا سفر کرتی ہے۔",
-      "imagePrompt": "A single ant climbing up a dark green leaf under eerie moonlight in a dense jungle"
+      "narration": "بلکہ اس کی خول نما لاش کو اپنے اوپر آرائش کی طرح چپکا لیتا ہے۔",
+      "imagePrompt": "A creepy bug walking while carrying a pile of dead insect bodies on its back, photorealistic"
     },
     {
-      "narration": "پتے کے نچلے حصے پر پہنچ کر یہ اپنے طاقتور جبڑوں سے پتے کو ہمیشہ کے لیے جکڑ لیتی ہے۔",
-      "imagePrompt": "Extreme macro shot of an ant biting tightly onto the underside of a vibrant green leaf"
+      "narration": "اس کے پیچھے ایک خوفناک وجہ چھپی ہے جو آپ کے رونگٹے کھڑے کر دے گی۔",
+      "imagePrompt": "Close up of the bug's terrifying compound eyes glowing slightly in the dark foliage, dramatic lighting"
     },
     {
-      "narration": "اس کے بعد یہ بدقسمت چیونٹی وہیں مر جاتی ہے اور اس کے سر سے ایک ہولناک فنگس نکلتا ہے۔",
-      "imagePrompt": "A dead ant clamped to a leaf with a long stalk of fungus growing out of its head, dramatic lighting"
+      "narration": "دراصل، یہ لاشوں کا زرہ بکتر اس کیلیے ایک چلتا پھرتا مضبوط ڈھال بن جاتا ہے۔",
+      "imagePrompt": "An assassin bug covered completely in a stack of dead ant bodies, acting as a bizarre armor"
     },
     {
-      "narration": "فنگس کے یہ خطرناک بیگز پھٹتے ہیں اور لاکھوں دوسرے بے گناہ کیڑوں پر زہریلے ذرات گراتے ہیں۔",
-      "imagePrompt": "Macro shot of a fungal spore capsule bursting open, releasing a cloud of glowing microscopic spores into the air"
+      "narration": "جب کوئی دوسرا شکاری اس پر حملہ کرتا ہے، تو وہ دھوکا کھا جاتا ہے۔",
+      "imagePrompt": "A larger predator spider looking confused at the corpse-covered assassin bug, macro shot"
     },
     {
-      "narration": "قدرت کا یہ خوفناک اور حیرت انگیز نظام واقعی انسان کو سوچنے پر مجبور کر دیتا ہے۔",
-      "imagePrompt": "A cinematic wide shot of a misty jungle canopy at twilight, mysterious and beautiful"
+      "narration": "وہ اصلی کیڑے کو دیکھنے کے بجائے ان مردہ لاشوں پر وار کر بیٹھتا ہے۔",
+      "imagePrompt": "Spider attacking the empty outer shell on the bug's back while the real bug escapes, cinematic action shot"
     },
     {
-      "narration": "ایسے ہی دلچسپ اور حیرت انگیز حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
-      "imagePrompt": "A clean, modern animation frame with nature-themed icons and a subscribe graphic for an educational channel"
+      "narration": "اس طرح یہ چالاک کیڑا دشمن کی نظروں میں مکمل طور پر غائب ہوجاتا ہے۔",
+      "imagePrompt": "Assassin bug blending into tree bark with its camouflage of dead bodies, ultra realistic"
+    },
+    {
+      "narration": "قدرت کا یہ نظام واقعی انتہائی عجیب و غریب اور حیرت انگیز ہے۔",
+      "imagePrompt": "Wide scenic view of a dense tropical jungle at twilight, mysterious atmosphere, cinematic lighting"
+    },
+    {
+      "narration": "ایسے ہی لاجواب حقائق جاننے کے لیے ایکسیلنس آن لائن لرنگ سکول یعنی ای او ایل ایس کو سبسکرائب کریں۔",
+      "imagePrompt": "Friendly animal education channel logo concept on screen with wild animals background, 4k resolution"
     }
   ]
 }
